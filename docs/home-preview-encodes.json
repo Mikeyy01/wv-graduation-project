@@ -1,0 +1,42 @@
+[
+  {
+    "File": "guga-preview-facebook.mp4",
+    "Source": "guga-facebook-1.mp4",
+    "Width": 480,
+    "Height": 480,
+    "Fps": 20,
+    "Bytes": 386920
+  },
+  {
+    "File": "guga-preview-tiktok.mp4",
+    "Source": "guga-facebook-2.mp4",
+    "Width": 270,
+    "Height": 480,
+    "Fps": 20,
+    "Bytes": 252900
+  },
+  {
+    "File": "guga-preview-msn.mp4",
+    "Source": "guga-facebook-3.mp4",
+    "Width": 480,
+    "Height": 270,
+    "Fps": 20,
+    "Bytes": 227314
+  },
+  {
+    "File": "guga-preview-spotify.mp4",
+    "Source": "guga-facebook-2.mp4",
+    "Width": 192,
+    "Height": 108,
+    "Fps": 12,
+    "Bytes": 52789
+  },
+  {
+    "File": "guga-preview-prime-video.mp4",
+    "Source": "guga-facebook-3.mp4",
+    "Width": 192,
+    "Height": 108,
+    "Fps": 12,
+    "Bytes": 43851
+  }
+]
