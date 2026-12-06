@@ -1,0 +1,221 @@
+{
+  "reviewed": "2026-12-06",
+  "assets": {
+    "brand/wv-lines-8.svg": [
+      "https://github.com/lazarstojkovic-lab/Old-website/blob/7cb237291e3493addd807ebbbb8588210542424f/design-for-michael/public/ui-assets/patterns/ink/wv-lines-8.svg",
+      "Original diagonal S-curve SVG, copied unchanged from Lazar's design handoff on December 9, 2026. Used as a low-opacity CSS mask with a quiet drift; faded away from copy."
+    ],
+    "brand/wv-lines-9.svg": [
+      "https://github.com/lazarstojkovic-lab/Old-website/blob/7cb237291e3493addd807ebbbb8588210542424f/design-for-michael/public/ui-assets/patterns/ink/wv-lines-9.svg",
+      "Original vertical-wave SVG, copied unchanged. Used in the creator-work section and closing contact section."
+    ],
+    "src/WolfMark.tsx": [
+      "https://github.com/lazarstojkovic-lab/Old-website/blob/7cb237291e3493addd807ebbbb8588210542424f/design-for-michael/src/site/components/WolfMark.tsx",
+      "Original twelve wolf paths, proportions, stroke order and 1100ms/70ms draw timing. Adapted to the prototype lifecycle and the homepage team reveal. Draws once when visible; complete with reduced motion."
+    ],
+    "wv-mark-256.webp": [
+      "https://wildvision.io/media/wv-mark-256.webp",
+      "Official company mark; unchanged."
+    ],
+    "guga-foods-guga-ribs.webp": [
+      "https://wildvision.io/media/creators/guga-foods/guga-ribs.webp",
+      "Earlier episode still retained as an unused asset; replaced in the live comparison by real embedded source/edit players."
+    ],
+    "xiaomanyc-clean.png": [
+      "https://wildvision.io/media/creators/xiaomanyc.webp",
+      "Background removal from the company portrait in the earlier design iteration; plain cutout without the glow/grid. Company approval pending."
+    ],
+    "hercules-clean.png": [
+      "https://wildvision.io/media/creators/hercules-candy.webp",
+      "Background removal from the company portrait in the earlier design iteration; plain cutout without the glow/grid. Company approval pending."
+    ],
+    "team-belgrade.webp": [
+      "https://wildvision.io/media/about/team-belgrade.webp",
+      "Existing company team photograph; unchanged."
+    ],
+    "alex-chavez-munoz.webp": [
+      "https://wildvision.io/media/about/alex-chavez-munoz.webp",
+      "Existing company profile photograph; unchanged."
+    ],
+    "platforms/facebook.svg": [
+      "https://wildvision.io/media/platforms/facebook.svg",
+      "Existing company-hosted platform mark. SVG fills adapted to ink/white for contrast."
+    ],
+    "platforms/fire-tv.webp": [
+      "https://wildvision.io/media/ctv/fire-tv.webp",
+      "Existing company-hosted platform mark. SVG fills adapted to ink/white for contrast."
+    ],
+    "platforms/instagram.svg": [
+      "https://wildvision.io/media/platforms/instagram.svg",
+      "Existing company-hosted platform mark. SVG fills adapted to ink/white for contrast."
+    ],
+    "platforms/msn-icon.webp": [
+      "https://wildvision.io/media/ctv/msn-icon.webp",
+      "Existing company-hosted platform mark. SVG fills adapted to ink/white for contrast."
+    ],
+    "platforms/prime-video.webp": [
+      "https://wildvision.io/media/ctv/prime-video.webp",
+      "Existing company-hosted platform mark. SVG fills adapted to ink/white for contrast."
+    ],
+    "platforms/roku.webp": [
+      "https://wildvision.io/media/ctv/roku.webp",
+      "Existing company-hosted platform mark. SVG fills adapted to ink/white for contrast."
+    ],
+    "platforms/rumble.svg": [
+      "https://wildvision.io/media/platforms/rumble.svg",
+      "Existing company-hosted platform mark. SVG fills adapted to ink/white for contrast."
+    ],
+    "platforms/snapchat.svg": [
+      "https://wildvision.io/media/platforms/snapchat.svg",
+      "Existing company-hosted platform mark. SVG fills adapted to ink/white for contrast."
+    ],
+    "platforms/spotify.svg": [
+      "https://wildvision.io/media/platforms/spotify.svg",
+      "Existing company-hosted platform mark. SVG fills adapted to ink/white for contrast."
+    ],
+    "platforms/tiktok.svg": [
+      "https://wildvision.io/media/platforms/tiktok.svg",
+      "Existing company-hosted platform mark. SVG fills adapted to ink/white for contrast."
+    ],
+    "platforms/tubi.webp": [
+      "https://wildvision.io/media/ctv/tubi.webp",
+      "Existing company-hosted platform mark. SVG fills adapted to ink/white for contrast."
+    ],
+    "platforms/youtube.svg": [
+      "https://wildvision.io/media/platforms/youtube.svg",
+      "Existing company-hosted platform mark. SVG fills adapted to ink/white for contrast."
+    ],
+    "guga-clean.png": [
+      "https://wildvision.io/media/creators/guga-foods-portrait.webp",
+      "Company portrait edited with image generation for background removal: dark grid and orange halo removed. Used in creator cards and case hero; public-use company approval pending."
+    ]
+  },
+  "other": "Lucide interface SVGs from lucide-react; Manrope from @fontsource/manrope; X mark is an inline vector. Samsung TV+ has a text treatment.",
+  "videos": [
+    {
+      "creator": "Guga Foods",
+      "youtube": "https://www.youtube.com/watch?v=VN-vIaLdlsM",
+      "facebook": "https://www.facebook.com/reel/2199428444281015/",
+      "runtimes": "11:52 / 9:47",
+      "match": "Guga/Chef Rush steak-soaking episode; opening participants and footage compared."
+    },
+    {
+      "creator": "Xiaomanyc",
+      "youtube": "https://www.youtube.com/watch?v=XdSLJnnRDN4",
+      "facebook": "https://www.facebook.com/reel/1122219694152360/",
+      "runtimes": "10:28 / 3:04",
+      "match": "Same nail salon exchange, technician and setting; vertical reframing and headline/captions on Facebook."
+    },
+    {
+      "creator": "Hercules Candy",
+      "youtube": "https://www.youtube.com/watch?v=xjxbpuUL_yQ&t=150s",
+      "facebook": "https://www.facebook.com/reel/3888896581266184/",
+      "runtimes": "20:52 / 5:00",
+      "match": "Same accidental orange-candy recipe and workspace. Original starts at 2:30 for pouring/coloring sequence; cuts are not synchronized."
+    }
+  ],
+  "video_boundary": "Public source/edit pairs inspected December 6, 2026. Facebook excerpts are local eight-second silent loops, three from each single published edit. On December 7, a fresh download of the public Guga original succeeded; the homepage now uses a ten-second local excerpt linked to YouTube. Other original-video comparisons retain official embeds. Matching footage does not verify the mock chart data or particular editing authorship.",
+  "local_video_excerpts": [
+    {
+      "file": "guga-youtube-1.mp4",
+      "source": "https://www.youtube.com/watch?v=VN-vIaLdlsM",
+      "start": 7,
+      "duration": 10,
+      "bytes": 600168,
+      "asset": "video/guga-youtube-1.mp4",
+      "poster": "video/guga-youtube-1.jpg",
+      "encoding": "H.264, 640x360, 20 fps, audio removed, faststart",
+      "use": "Homepage original-video preview; direct link to the original YouTube upload."
+    },
+    {
+      "file": "guga-facebook-1.mp4",
+      "source": "https://www.facebook.com/reel/2199428444281015/",
+      "start": 10,
+      "duration": 8,
+      "bytes": 865750,
+      "asset": "video/guga-facebook-1.mp4",
+      "poster": "video/guga-facebook-1.jpg",
+      "encoding": "H.264, 24 fps, audio removed"
+    },
+    {
+      "file": "guga-facebook-2.mp4",
+      "source": "https://www.facebook.com/reel/2199428444281015/",
+      "start": 90,
+      "duration": 8,
+      "bytes": 871712,
+      "asset": "video/guga-facebook-2.mp4",
+      "poster": "video/guga-facebook-2.jpg",
+      "encoding": "H.264, 24 fps, audio removed"
+    },
+    {
+      "file": "guga-facebook-3.mp4",
+      "source": "https://www.facebook.com/reel/2199428444281015/",
+      "start": 300,
+      "duration": 8,
+      "bytes": 669464,
+      "asset": "video/guga-facebook-3.mp4",
+      "poster": "video/guga-facebook-3.jpg",
+      "encoding": "H.264, 24 fps, audio removed"
+    },
+    {
+      "file": "xiao-facebook-1.mp4",
+      "source": "https://www.facebook.com/reel/1122219694152360/",
+      "start": 12,
+      "duration": 8,
+      "bytes": 580354,
+      "asset": "video/xiao-facebook-1.mp4",
+      "poster": "video/xiao-facebook-1.jpg",
+      "encoding": "H.264, 24 fps, audio removed"
+    },
+    {
+      "file": "xiao-facebook-2.mp4",
+      "source": "https://www.facebook.com/reel/1122219694152360/",
+      "start": 65,
+      "duration": 8,
+      "bytes": 759295,
+      "asset": "video/xiao-facebook-2.mp4",
+      "poster": "video/xiao-facebook-2.jpg",
+      "encoding": "H.264, 24 fps, audio removed"
+    },
+    {
+      "file": "xiao-facebook-3.mp4",
+      "source": "https://www.facebook.com/reel/1122219694152360/",
+      "start": 125,
+      "duration": 8,
+      "bytes": 672339,
+      "asset": "video/xiao-facebook-3.mp4",
+      "poster": "video/xiao-facebook-3.jpg",
+      "encoding": "H.264, 24 fps, audio removed"
+    },
+    {
+      "file": "candy-facebook-1.mp4",
+      "source": "https://www.facebook.com/reel/3888896581266184/",
+      "start": 34,
+      "duration": 8,
+      "bytes": 2409986,
+      "asset": "video/candy-facebook-1.mp4",
+      "poster": "video/candy-facebook-1.jpg",
+      "encoding": "H.264, 24 fps, audio removed"
+    },
+    {
+      "file": "candy-facebook-2.mp4",
+      "source": "https://www.facebook.com/reel/3888896581266184/",
+      "start": 115,
+      "duration": 8,
+      "bytes": 2319088,
+      "asset": "video/candy-facebook-2.mp4",
+      "poster": "video/candy-facebook-2.jpg",
+      "encoding": "H.264, 24 fps, audio removed"
+    },
+    {
+      "file": "candy-facebook-3.mp4",
+      "source": "https://www.facebook.com/reel/3888896581266184/",
+      "start": 220,
+      "duration": 8,
+      "bytes": 1418203,
+      "asset": "video/candy-facebook-3.mp4",
+      "poster": "video/candy-facebook-3.jpg",
+      "encoding": "H.264, 24 fps, audio removed"
+    }
+  ]
+}

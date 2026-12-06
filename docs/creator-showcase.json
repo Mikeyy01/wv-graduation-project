@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-09",
+  "purpose": "Third homepage section requested by Michael: popular creator stills that fade into videos on hover, including Trevor Noah. This is mock lineup content for the local research prototype, not a verified list of partnerships or endorsements.",
+  "reference": "https://pixlpin.com/media/designs/01M8S2817BTZ5XHCY15PS47QGS/mp4-29e93b69.mp4",
+  "referenceStatus": "Local MP4 supplied by Michael and inspected: diagonal pill masks with upright media, horizontal looping row and a straight rounded hover state.",
+  "layout": "Ten mock creator examples. Closely spaced diagonal masks, full-background opaque photographs, rounded upright hover cards. Left-aligned caption reveals after the shape straightens, followed by a circular orange arrow and platform icons. Spotify is icon-only in multiple-destination rows.",
+  "media": [
+    {
+      "creator": "Guga Foods",
+      "portrait": "guga-still.jpg: full-background frame at 3 seconds of the local source video.",
+      "clip": "public/assets/creators/guga-foods.mp4",
+      "source": "https://www.youtube.com/watch?v=VN-vIaLdlsM",
+      "sourceRange": "0:07\u00e2\u20ac\u201c0:15; portrait crop of the existing local original-video excerpt"
+    },
+    {
+      "creator": "Trevor Noah",
+      "portrait": "trevor-still.jpg: full-background square crop from local standup source at 6 seconds.",
+      "clip": "public/assets/creators/trevor-noah.mp4",
+      "source": "https://www.youtube.com/watch?v=3cKLZHBeWxc",
+      "sourceRange": "0:20\u00e2\u20ac\u201c0:28; upper portrait crop to keep the face clear of the source captions",
+      "sourceTitle": "Trevor Noah ROASTED By American Friends Over Buffalo Scandal!",
+      "boundary": "Explicitly requested mock creator. No WildVision relationship has been established. Public availability is not a license for production marketing use. Obtain approval or replace before publication."
+    },
+    {
+      "creator": "Xiaomanyc",
+      "portrait": "xiao-photo.webp, official About page photograph",
+      "clip": "public/assets/creators/xiaomanyc.mp4",
+      "source": "https://www.facebook.com/reel/1122219694152360/",
+      "sourceRange": "0:12\u00e2\u20ac\u201c0:20; re-encoded from the existing local excerpt",
+      "boundary": "YouTube labels the creator's channel platform. This preview uses the already sourced Facebook edit of his footage, not a newly verified YouTube upload.",
+      "portraitSource": "https://www.xiaomanyc.com/about"
+    },
+    {
+      "creator": "Hercules Candy",
+      "portrait": "hercules-photo.jpg, official Steve and Terry headshot",
+      "clip": "public/assets/creators/hercules-candy.mp4",
+      "source": "https://www.facebook.com/reel/3888896581266184/",
+      "sourceRange": "0:34\u00e2\u20ac\u201c0:42; re-encoded from the existing local excerpt",
+      "boundary": "YouTube labels the creator's channel platform. The preview shows their candy-making content from the existing Facebook excerpt.",
+      "portraitSource": "https://www.herculescandy.com/pages/about-us"
+    }
+  ],
+  "performance": "Eight-second 384\u00c3\u2014600 H.264 clips at 20 fps, no audio track. No video src is assigned until interaction. Only one selected card plays. The poster stays visible until the playing event, so the fade does not expose a black loading frame. Playback stops on pointer exit, blur, Escape, scrolling the section offscreen or hiding the tab. Reduced motion requires an explicit press to play and removes transitions.",
+  "contentPlacement": "Third homepage section; duplicate See the work behind the creator grid removed. Dedicated Our Work page retained.",
+  "claimBoundary": "The requested 'Creators that trust us' title is illustrative prototype copy. No new research evidence or testimonial is inferred from this section. Facilitators disclose the mock content before tests; approve the lineup and media rights before any public release.",
+  "referenceReview": "Inspected local MP4 at quarter-second intervals around the hover reveal. The card straightens before compact left-aligned text and a round arrow appear underneath. Images remain upright as masks rotate."
+}
