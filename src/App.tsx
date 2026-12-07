@@ -1,16 +1,16 @@
 import { useState } from "react";
-import { Routes, Route, Link } from "react-router-dom";
+import { Routes, Route, Link, useParams } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
-import { Header, Footer, CTA, ButtonLink, FAQList, Responsibilities, PlatformLogo } from "./components";
-import { platforms } from "./data";
+import { Header, Footer, CTA, ButtonLink, CreatorGrid, FAQList, Responsibilities, PlatformLogo, PlatformBadge, asset } from "./components";
+import { platforms, creatorCases } from "./data";
 import { platformDetails } from "./platformDetails";
 import { PlatformPopupProvider, usePlatformPopup } from "./PlatformPopup";
 
 
 import { VideoHero, RealVideoComparison, VideoPlaybackProvider } from "./VideoExamples";
 import { Distribution } from "./Distribution";
-
-
+import { CaseCharts } from "./CaseCharts";
+import { CaseRedistribution } from "./CaseRedistribution";
 import { SmoothScroll } from "./SmoothScroll";
 import { PageTransition } from "./PageTransition";
 import { BrandWaves } from "./BrandWaves";
@@ -219,6 +219,135 @@ function HowItWorks() {
 }
 
 
+function Work() {
+  return (
+    <>
+      <section className="wrap page-intro">
+        <h1>
+          Same creator.
+          <br />
+          <span>A new chapter for their content.</span>
+        </h1>
+        <p>
+          See the original content, our edits and the results.
+        </p>
+      </section>
+      <section className="wrap work-section">
+        <CreatorGrid />
+        <div className="work-explainer">
+          <h2>
+            A familiar face is only
+            <br />
+            part of the story.
+          </h2>
+          <p>
+            Explore what our team changed and how the content performed.
+          </p>
+          <Link className="text-link" to="/how-it-works">
+            Understand the process
+            <ArrowRight size={18} />
+          </Link>
+        </div>
+      </section>
+      <CTA />
+    </>
+  );
+}
+
+
+function CaseStudy() {
+  const { slug } = useParams();
+  const c = creatorCases.find((x) => x.slug === slug);
+  if (!c) return <NotFound />;
+  return (
+    <>
+      <section className="wrap case-intro">
+        <Link className="back-link" to="/our-work">
+          ← All creator work
+        </Link>
+        <div className="case-hero">
+          <div>
+            <h1>{c.title}</h1>
+            <div className="case-identity">
+              <span>{c.name}</span>
+              <span>{c.topic}</span>
+            </div>
+            <p>{c.intro}</p>
+            <div className="creator-route">
+              <PlatformBadge name={c.source} />
+              <ArrowRight size={18} />
+              <PlatformBadge name={c.destination} />
+            </div>
+          </div>
+          <div className={`case-cover ${c.portrait ? "portrait" : ""}`}>
+            <img src={asset(c.image)} alt={c.name} />
+          </div>
+        </div>
+      </section>
+      <section className="dark-section brand-surface"><BrandWaves tone="dark" />
+        <div className="wrap case-results">
+          <h2>The outcome on {c.destination}</h2>
+          <p>{c.period}</p>
+          <dl className="metrics">
+            {c.metrics.map((m) => (
+              <div key={m.label}>
+                <dt>{m.label}</dt>
+                <dd>{m.value}</dd>
+                <p>{m.baseline}</p>
+              </div>
+            ))}
+          </dl>
+          <CaseCharts key={c.slug} creator={c} />
+          <p className="result-context">{c.outcome}</p>
+          <p className="small-copy">
+            Platform-specific results for the period shown. Views do not measure revenue.
+          </p>
+        </div>
+      </section>
+      <section className="wrap section-space case-story">
+        <div>
+          <h2>The starting point</h2>
+          <p>{c.challenge}</p>
+        </div>
+        <div>
+          <h2>What our team changed</h2>
+          <ul className="check-list">
+            {c.steps.map((s) => (
+              <li key={s}>
+                <Check />
+                {s}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+      <CaseRedistribution key={c.slug} slug={c.slug} />
+      <section className="wrap section-space case-story">
+        <div>
+          <h2>What the creator did</h2>
+          <ul className="check-list">
+            {c.creatorTasks.map((x) => (
+              <li key={x}>
+                <Check />
+                {x}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h2>What this means for you</h2>
+          <p>
+            Let’s find the right platforms and approach for your library.
+          </p>
+          <ButtonLink to="/contact">Talk about your videos</ButtonLink>
+        </div>
+      </section>
+      <CTA />
+    </>
+  );
+}
+
+
 function Platforms() {
   const openPlatform = usePlatformPopup();
   const [filter, setFilter] = useState("All");
@@ -306,6 +435,8 @@ export default function App() {
                 <Routes location={location}>
                   <Route path="/" element={<Home />} />
                   <Route path="/how-it-works" element={<HowItWorks />} />
+                  <Route path="/our-work" element={<Work />} />
+                  <Route path="/our-work/:slug" element={<CaseStudy />} />
                   <Route path="/platforms" element={<Platforms />} />
                   <Route path="*" element={<NotFound />} />
                 </Routes>
