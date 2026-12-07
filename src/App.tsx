@@ -1,10 +1,10 @@
-
+import { useState } from "react";
 import { Routes, Route, Link } from "react-router-dom";
-import { ArrowRight, Check } from "lucide-react";
-import { Header, Footer, CTA, ButtonLink, FAQList, Responsibilities } from "./components";
-
-
-import { PlatformPopupProvider } from "./PlatformPopup";
+import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
+import { Header, Footer, CTA, ButtonLink, FAQList, Responsibilities, PlatformLogo } from "./components";
+import { platforms } from "./data";
+import { platformDetails } from "./platformDetails";
+import { PlatformPopupProvider, usePlatformPopup } from "./PlatformPopup";
 
 
 import { VideoHero, RealVideoComparison, VideoPlaybackProvider } from "./VideoExamples";
@@ -219,6 +219,68 @@ function HowItWorks() {
 }
 
 
+function Platforms() {
+  const openPlatform = usePlatformPopup();
+  const [filter, setFilter] = useState("All");
+  const shown = platforms.filter(
+    (p) => filter === "All" || p.category === filter,
+  );
+  return (
+    <>
+      <section className="wrap page-intro">
+        <h1>
+          There’s more than
+          <br />
+          <span>one place for your content.</span>
+        </h1>
+        <p>
+          Explore each platform to see what suits your content.
+        </p>
+      </section>
+      <section className="wrap platform-directory">
+        <div className="filter-group" aria-label="Filter platforms">
+          {["All", "Social & video", "Streaming & TV"].map((f) => (
+            <button
+              key={f}
+              onClick={() => setFilter(f)}
+              aria-pressed={filter === f}
+            >
+              {f}
+            </button>
+          ))}
+        </div>
+        <p className="sr-only" role="status">
+          Showing {shown.length} platforms
+        </p>
+        <div className="platform-grid">
+          {shown.map((p) => (
+            <article key={p.name}>
+              <button type="button" className="platform-card-link" onClick={() => openPlatform(p.slug)} aria-haspopup="dialog" aria-label={`Explore ${p.name}`}>
+              <PlatformLogo name={p.name} />
+              <h2>{p.name}<ArrowUpRight size={21} /></h2>
+              <p>{platformDetails[p.slug].label}</p>
+              </button>
+            </article>
+          ))}
+        </div>
+        <div className="platform-note">
+          <h2>
+            One conversation.
+            <br />
+            Several possibilities.
+          </h2>
+          <p>
+            Share your channel. We’ll find the right fit.
+          </p>
+          <ButtonLink to="/contact">Discuss the right platforms</ButtonLink>
+        </div>
+      </section>
+      <CTA />
+    </>
+  );
+}
+
+
 function NotFound() {
   return (
     <section className="wrap not-found">
@@ -244,6 +306,7 @@ export default function App() {
                 <Routes location={location}>
                   <Route path="/" element={<Home />} />
                   <Route path="/how-it-works" element={<HowItWorks />} />
+                  <Route path="/platforms" element={<Platforms />} />
                   <Route path="*" element={<NotFound />} />
                 </Routes>
               </main>
