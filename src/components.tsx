@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import {
   ArrowRight,
@@ -304,6 +304,37 @@ export function CreatorGrid() {
     </div>
   );
 }
+function FAQItem({ question, answer }: { question: string; answer: string }) {
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  return (
+    <div className="faq-item" data-open={open}>
+      <h3 className="faq-question">
+        <button
+          className="faq-trigger"
+          type="button"
+          id={`${id}-question`}
+          aria-expanded={open}
+          aria-controls={`${id}-answer`}
+          onClick={() => setOpen((value) => !value)}
+        >
+          {question}
+          <ChevronDown size={22} aria-hidden="true" />
+        </button>
+      </h3>
+      <div
+        className="faq-answer"
+        id={`${id}-answer`}
+        aria-labelledby={`${id}-question`}
+        aria-hidden={!open}
+        inert={!open}
+      >
+        <div className="faq-answer-inner"><p>{answer}</p></div>
+      </div>
+    </div>
+  );
+}
+
 export function FAQList({ limit, group }: { limit?: number; group?: string }) {
   const items = (group ? faqs.filter((f) => f.group === group) : faqs).slice(
     0,
@@ -312,13 +343,7 @@ export function FAQList({ limit, group }: { limit?: number; group?: string }) {
   return (
     <div className="faq-list">
       {items.map((item) => (
-        <details key={item.q}>
-          <summary>
-            {item.q}
-            <ChevronDown size={22} aria-hidden="true" />
-          </summary>
-          <p>{item.a}</p>
-        </details>
+        <FAQItem key={item.q} question={item.q} answer={item.a} />
       ))}
     </div>
   );

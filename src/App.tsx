@@ -90,7 +90,7 @@ function Home() {
           <VideoHero />
         </div>
       </section>
-      <section className="dark-section brand-surface">
+      <section className="dark-section brand-surface distribution-section">
         <BrandWaves tone="dark" className="brand-waves--edge" />
         <div className="wrap section-space">
           <div className="section-heading">
