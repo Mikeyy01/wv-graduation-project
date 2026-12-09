@@ -1,0 +1,349 @@
+.case-redistribution {
+  padding: clamp(48px, 5vw, 72px) 0;
+  background: var(--tint);
+  scroll-margin-top: calc(var(--header-height) + 24px);
+}
+
+.case-redistribution > .wrap {
+  max-width: 1568px;
+}
+
+.case-edit-top {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.35fr);
+  gap: clamp(36px, 5vw, 88px);
+  align-items: center;
+}
+
+.case-edit-intro h2 {
+  font-size: clamp(40px, 4.7vw, 68px);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  margin-bottom: 24px;
+}
+
+.case-edit-intro h2 span {
+  color: #a63c10;
+}
+
+.case-edit-intro > p {
+  max-width: 35ch;
+  color: var(--muted);
+  margin: 0;
+  font-size: 17px;
+}
+
+.case-edit-route,
+.case-edit-route > span {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.case-edit-route {
+  margin-top: 30px;
+  font-size: 14px;
+  font-weight: 700;
+  gap: 20px;
+}
+
+.case-edit-route .platform-logo {
+  width: 23px;
+  height: 23px;
+  padding: 0;
+}
+
+.case-edit-route > svg {
+  color: #a63c10;
+}
+
+.case-edit-original {
+  min-width: 0;
+}
+
+.case-edit-original .video-label {
+  margin-bottom: 14px;
+  font-size: 14px;
+}
+
+.case-edit-original .loop-stage {
+  border-radius: 24px;
+  min-height: 0;
+  box-shadow: 0 16px 36px #090c1714;
+}
+
+.case-edit-original .video-actions {
+  margin-top: 14px;
+  font-size: 12px;
+}
+
+.case-edit-connection {
+  display: block;
+  width: 100%;
+  height: 64px;
+  overflow: visible;
+  fill: #b74918;
+  pointer-events: none;
+}
+
+.case-edit-connection path {
+  fill: none;
+  stroke: #b74918;
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+
+.case-edit-output {
+  border-radius: 26px;
+  padding: 30px;
+  background: var(--white);
+  border: 1px solid #d9d0c4;
+}
+
+.case-output-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: center;
+  margin-bottom: 26px;
+}
+
+.case-output-platform {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.case-output-platform > .platform-logo {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.case-output-heading h3 {
+  font-size: 26px;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  margin: 0 0 5px;
+}
+
+.case-output-heading p,
+.case-output-count {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.case-output-branches {
+  display: block;
+  width: 100%;
+  height: 36px;
+  fill: none;
+  stroke: #c3b4a4;
+  margin-bottom: 12px;
+}
+
+.case-output-branches path {
+  stroke-width: 1.25px;
+  vector-effect: non-scaling-stroke;
+}
+
+.case-output-count {
+  color: var(--ink);
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.case-study-carousel > .video-label {
+  display: none;
+}
+
+.case-study-carousel .edit-track {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-flow: row;
+  gap: 24px;
+  overflow: visible;
+  padding: 0;
+}
+
+.case-study-carousel .edit-slide {
+  width: min(100%, calc(300px * var(--clip-ratio)));
+  justify-self: center;
+}
+
+.case-study-carousel .loop-stage {
+  border-radius: 18px;
+  max-height: none;
+}
+
+.case-study-carousel.portrait-carousel .edit-slide {
+  width: min(100%, calc(300px * var(--clip-ratio)));
+  justify-self: center;
+}
+
+.case-study-carousel .edit-slide figcaption {
+  font-size: 14px;
+  padding-top: 14px;
+}
+
+.case-study-carousel .edit-slide figcaption span {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.case-study-carousel .carousel-footer {
+  margin-top: 22px;
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  font-size: 13px;
+}
+
+.case-study-carousel .carousel-footer > span {
+  color: var(--muted);
+}
+
+.case-study-carousel .carousel-controls {
+  display: none;
+}
+
+.case-edit-notes {
+  display: grid;
+  grid-template-columns: 0.8fr 2.2fr;
+  gap: 40px;
+  margin-top: 42px;
+}
+
+.case-edit-notes h3 {
+  font-size: 22px;
+  line-height: 1.25;
+  margin: 0;
+  max-width: 12ch;
+}
+
+.case-edit-notes ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px;
+}
+
+.case-edit-notes li > svg {
+  color: #a63c10;
+  margin-bottom: 10px;
+}
+
+.case-edit-notes p {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0;
+}
+
+@media (max-width: 1000px) {
+  .case-edit-top {
+    grid-template-columns: 1fr 1.25fr;
+    gap: 32px;
+  }
+  .case-edit-intro h2 {
+    font-size: 42px;
+  }
+  .case-edit-notes {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .case-edit-notes h3 {
+    max-width: none;
+  }
+  .case-study-carousel .edit-slide figcaption {
+    flex-wrap: wrap;
+    gap: 2px 12px;
+  }
+}
+
+@media (max-width: 760px) {
+  .case-output-branches {
+    display: none;
+  }
+  .case-edit-top {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .case-edit-intro h2 {
+    font-size: clamp(38px, 7.5vw, 52px);
+    margin-bottom: 18px;
+  }
+  .case-edit-intro > p {
+    max-width: 50ch;
+    font-size: 16px;
+  }
+  .case-edit-route {
+    margin-top: 22px;
+  }
+  .case-edit-connection {
+    height: 48px;
+  }
+  .case-edit-output {
+    padding: 22px 18px;
+    border-radius: 22px;
+  }
+  .case-output-heading {
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .case-output-heading h3 {
+    font-size: 22px;
+  }
+  .case-output-platform {
+    gap: 12px;
+  }
+  .case-output-platform > .platform-logo {
+    width: 34px;
+    height: 34px;
+  }
+  .case-output-count {
+    margin-left: 46px;
+    font-size: 12px;
+  }
+  .case-study-carousel .edit-track {
+    display: flex;
+    overflow-x: auto;
+    gap: 16px;
+    padding: 0 0 12px;
+  }
+  .case-study-carousel .edit-slide {
+    flex: 0 0 82%;
+  }
+  .case-study-carousel.portrait-carousel .edit-slide {
+    flex-basis: min(82%, calc(310px * var(--clip-ratio)));
+  }
+  .case-study-carousel .carousel-controls {
+    display: flex;
+  }
+  .case-study-carousel .carousel-footer {
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 12px;
+  }
+  .case-study-carousel .carousel-footer > span {
+    flex-basis: 100%;
+    font-size: 12px;
+  }
+  .case-edit-notes {
+    margin-top: 30px;
+    gap: 20px;
+  }
+  .case-edit-notes ul {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .case-edit-notes li {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .case-edit-notes li > svg {
+    flex-shrink: 0;
+    margin: 2px 0 0;
+  }
+}
