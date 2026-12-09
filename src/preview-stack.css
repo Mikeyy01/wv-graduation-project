@@ -1,0 +1,445 @@
+.distribution-hero {
+  position: relative;
+}
+.video-hero.distribution-hero > .hero-source-reveal {
+  width: min(86%, 470px);
+  margin-inline: auto;
+}
+.distribution-hero[data-reveal="pending"]
+  :is(
+    .hero-source-reveal,
+    .preview-team-label,
+    .preview-team-tools,
+    .platform-preview-front,
+    .preview-platform-mark
+  ),
+.distribution-hero:not([data-reveal="complete"]) .preview-funnel-lines > path {
+  opacity: 0;
+  visibility: hidden;
+}
+.distribution-hero:not([data-reveal="complete"]) .hero-platform-count {
+  opacity: 0;
+  visibility: hidden;
+}
+.hero-platform-count {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  max-width: none;
+  margin: -4px auto 0;
+  padding-inline: 12px;
+  text-align: center;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.hero-platform-count::before,
+.hero-platform-count::after {
+  content: "";
+  width: 32px;
+  height: 1px;
+  flex: 0 1 32px;
+  background: #d3bda9;
+}
+.hero-platform-count strong {
+  display: inline-flex;
+  align-items: baseline;
+  color: var(--orange);
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+.hero-platform-number {
+  display: inline-block;
+  width: 2ch;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.hero-platform-plus {
+  display: inline-block;
+}
+.local-original-preview {
+  position: relative;
+  border-radius: 20px;
+}
+.local-original-preview .loop-stage {
+  border-radius: inherit;
+}
+.local-original-preview .preview-stack-post-link {
+  inset: 0;
+}
+.distribution-hero .video-label .platform-logo {
+  width: 35px;
+  height: 35px;
+  padding: 5px;
+}
+.distribution-hero .video-label {
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+.distribution-hero .original-preview {
+  box-shadow:
+    0 20px 38px -19px #090c1759,
+    0 3px 8px #090c170d;
+}
+.facebook-preview-stack {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+}
+.preview-network {
+  position: relative;
+  padding-top: 114px;
+  margin-top: 8px;
+  isolation: isolate;
+}
+.preview-funnel-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 0;
+}
+.preview-funnel-lines path {
+  fill: none;
+  stroke: #c97b4d;
+  stroke-width: 2px;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.preview-funnel-lines .preview-funnel-distant {
+  opacity: 0.28;
+}
+.preview-funnel-team {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 26px;
+  transform: translateX(-50%);
+}
+.preview-team-label {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 11px 5px 5px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  background: var(--cream);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.preview-funnel-team img {
+  width: 27px;
+  height: 27px;
+  padding: 4px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.preview-team-tools {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.preview-team-tool {
+  position: absolute;
+  left: calc(50% - 14px);
+  top: calc(50% - 14px);
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid #e4b79b;
+  border-radius: 9px;
+  background: #fff4e8;
+  color: #b83e04;
+  opacity: 0;
+  animation: preview-tool-pop 3.6s cubic-bezier(0.22, 0.75, 0.3, 1) infinite;
+  animation-delay: var(--tool-delay);
+  animation-play-state: paused;
+}
+.preview-team-tools[data-running="true"] .preview-team-tool {
+  animation-play-state: running;
+}
+.preview-team-tool--1 {
+  --tool-x: -108px;
+  --tool-y: -17px;
+  --tool-turn: -24deg;
+  --tool-delay: 0s;
+}
+.preview-team-tool--2 {
+  --tool-x: 100px;
+  --tool-y: -22px;
+  --tool-turn: 18deg;
+  --tool-delay: 0.32s;
+}
+.preview-team-tool--3 {
+  --tool-x: -78px;
+  --tool-y: 26px;
+  --tool-turn: -12deg;
+  --tool-delay: 0.64s;
+}
+.preview-team-tool--4 {
+  --tool-x: 108px;
+  --tool-y: 17px;
+  --tool-turn: 25deg;
+  --tool-delay: 0.96s;
+}
+.preview-team-tool--5 {
+  --tool-x: -116px;
+  --tool-y: 16px;
+  --tool-turn: -18deg;
+  --tool-delay: 1.28s;
+}
+.preview-team-tool--6 {
+  --tool-x: 74px;
+  --tool-y: 31px;
+  --tool-turn: 12deg;
+  --tool-delay: 1.6s;
+  color: #347347;
+  background: #eef6e9;
+  border-color: #bdcfb4;
+}
+@keyframes preview-tool-pop {
+  0%,
+  5% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.25) rotate(0deg);
+  }
+  15% {
+    opacity: 1;
+    transform: translate(var(--tool-x), var(--tool-y)) scale(1.16)
+      rotate(var(--tool-turn));
+  }
+  24% {
+    opacity: 1;
+    transform: translate(var(--tool-x), calc(var(--tool-y) - 5px)) scale(0.95)
+      rotate(calc(var(--tool-turn) * -0.5));
+  }
+  34% {
+    opacity: 1;
+    transform: translate(var(--tool-x), var(--tool-y)) scale(1)
+      rotate(var(--tool-turn));
+  }
+  48%,
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--tool-x) * 0.75), calc(var(--tool-y) + 10px))
+      scale(0.55) rotate(calc(var(--tool-turn) * 2));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .preview-team-tool {
+    animation: none;
+  }
+}
+.platform-preview-fan {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-areas: "preview";
+  padding: 12px 0 42px;
+}
+.platform-preview {
+  position: relative;
+  grid-area: preview;
+  align-self: center;
+  justify-self: center;
+  width: 38%;
+  max-width: 235px;
+  transform-origin: 50% 65%;
+  z-index: 4;
+}
+.platform-preview--facebook {
+  transform: translateY(-4px) rotate(-2deg);
+}
+.platform-preview--tiktok {
+  width: 26%;
+  max-width: 155px;
+  transform: translate(-90%, -5px) rotate(-8deg);
+  z-index: 3;
+}
+.platform-preview--msn {
+  width: 31%;
+  max-width: 195px;
+  transform: translate(85%, 8px) rotate(8deg);
+  z-index: 3;
+}
+.platform-preview--spotify {
+  width: 18%;
+  max-width: 112px;
+  transform: translate(-205%, 8px) rotate(-14deg);
+  z-index: 1;
+}
+.platform-preview--prime-video {
+  width: 18%;
+  max-width: 112px;
+  transform: translate(205%, 48px) rotate(14deg);
+  z-index: 1;
+}
+.platform-preview-front {
+  position: relative;
+  border: 3px solid var(--white);
+  border-radius: 23px;
+  background: var(--white);
+  box-shadow:
+    0 15px 28px -16px #090c1759,
+    0 2px 6px #090c170d;
+}
+.platform-preview-front .loop-stage {
+  border-radius: 19px;
+}
+.platform-preview-front .loop-stage video {
+  object-fit: cover;
+}
+.preview-stack-post-link {
+  position: absolute;
+  inset: -3px;
+  z-index: 2;
+  border-radius: inherit;
+}
+.preview-stack-post-link > svg {
+  position: absolute;
+  right: 9px;
+  top: 9px;
+  width: 26px;
+  height: 26px;
+  padding: 5px;
+  border-radius: 50%;
+  color: var(--ink);
+  background: var(--white);
+}
+.preview-platform-mark {
+  position: absolute;
+  top: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: inline-flex;
+  border: 3px solid var(--cream);
+  border-radius: 17px;
+  background: var(--white);
+  pointer-events: none;
+}
+.preview-platform-mark .platform-logo {
+  width: 48px;
+  height: 48px;
+  padding: 9px;
+  border-radius: 13px;
+}
+.preview-platform-mark .platform-logo img {
+  filter: brightness(0);
+}
+.platform-preview--facebook .platform-logo {
+  background: #1877f2;
+}
+.platform-preview--facebook .platform-logo img,
+.platform-preview--tiktok .platform-logo img {
+  filter: brightness(0) invert(1);
+}
+.platform-preview--tiktok .platform-logo {
+  background: var(--ink);
+}
+.platform-preview--distant {
+  opacity: 0.45;
+}
+.platform-preview--distant .platform-preview-front {
+  filter: blur(1.5px) saturate(0.65);
+}
+.platform-preview--spotify .preview-platform-mark {
+  left: 15%;
+}
+.platform-preview--distant .preview-platform-mark .platform-logo {
+  width: 38px;
+  height: 38px;
+  padding: 7px;
+}
+.platform-preview--prime-video .platform-logo img {
+  transform: scale(1.8);
+}
+.platform-preview--prime-video .preview-platform-mark {
+  left: 85%;
+}
+.preview-stack-post-link:focus-visible {
+  outline: 3px solid #995000;
+  outline-offset: 5px;
+}
+.platform-preview:focus-within {
+  z-index: 6;
+  opacity: 1;
+  filter: none;
+}
+.platform-preview:focus-within .platform-preview-front {
+  filter: none;
+}
+@media (max-width: 480px) {
+  .video-hero.distribution-hero > .hero-source-reveal {
+    width: 100%;
+  }
+  .preview-network {
+    padding-top: 101px;
+  }
+  .preview-funnel-team {
+    top: 22px;
+  }
+  .preview-team-label {
+    font-size: 10px;
+  }
+  .preview-team-tools {
+    transform: scale(0.85);
+  }
+  .platform-preview--facebook {
+    width: 43%;
+  }
+  .platform-preview-fan {
+    padding-bottom: 36px;
+  }
+  .platform-preview-front {
+    border-width: 2px;
+    border-radius: 16px;
+  }
+  .platform-preview-front .loop-stage {
+    border-radius: 14px;
+  }
+  .preview-platform-mark {
+    top: -21px;
+    border-radius: 14px;
+  }
+  .preview-platform-mark .platform-logo {
+    width: 36px;
+    height: 36px;
+    padding: 6px;
+    border-radius: 10px;
+  }
+  .platform-preview--distant .preview-platform-mark .platform-logo {
+    width: 28px;
+    height: 28px;
+    padding: 5px;
+  }
+  .platform-preview--distant .preview-platform-mark {
+    top: -15px;
+    border-radius: 10px;
+  }
+  .platform-preview--prime-video {
+    transform: translate(205%, 32px) rotate(14deg);
+  }
+  .preview-stack-post-link > svg {
+    right: 6px;
+    top: 6px;
+    width: 22px;
+    height: 22px;
+    padding: 4px;
+  }
+}

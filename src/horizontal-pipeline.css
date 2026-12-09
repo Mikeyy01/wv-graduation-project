@@ -1,0 +1,202 @@
+.horizontal-pipeline {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(140px, 0.6fr) minmax(0, 1.4fr);
+  gap: clamp(24px, 4vw, 70px);
+  align-items: center;
+  padding: 45px 0;
+  min-height: 510px;
+}
+.horizontal-connections {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: visible;
+  pointer-events: none;
+}
+.horizontal-connections path {
+  fill: none;
+  stroke: #b8774b;
+  stroke-width: 3;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.horizontal-source,
+.horizontal-output {
+  min-width: 0;
+}
+.horizontal-platform {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+.horizontal-platform .platform-logo.small {
+  width: 27px;
+  height: 27px;
+  background: transparent;
+  padding: 0;
+}
+.horizontal-platform .platform-logo img {
+  filter: brightness(0);
+}
+.horizontal-preview {
+  display: block;
+  position: relative;
+  border-radius: 20px;
+  box-shadow: 0 12px 30px #090c171c;
+  text-decoration: none;
+  overflow: hidden;
+  background: var(--ink);
+}
+.horizontal-preview .loop-stage {
+  border-radius: 0 !important;
+}
+.horizontal-open {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  border-radius: 50%;
+  box-sizing: content-box;
+  padding: 7px;
+  background: var(--cream);
+  color: var(--ink);
+}
+.horizontal-team {
+  align-self: center;
+  text-align: center;
+  position: relative;
+}
+.horizontal-team-mark {
+  width: 90px;
+  height: 90px;
+  padding: 24px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--cream);
+  margin: auto;
+  box-shadow: 0 0 0 10px var(--cream);
+}
+.horizontal-team h3 {
+  font-size: 20px;
+  margin: 19px 0 15px;
+}
+.horizontal-team ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+  text-align: left;
+}
+.horizontal-team li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.horizontal-team li svg {
+  flex: none;
+  color: #b7450c;
+}
+.horizontal-outputs {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 28px 20px;
+  align-items: center;
+}
+.horizontal-output--tiktok {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+.horizontal-output--tiktok .horizontal-preview {
+  max-width: 180px;
+}
+.horizontal-output--facebook .horizontal-preview {
+  max-width: 190px;
+}
+.horizontal-output--msn .horizontal-preview {
+  max-width: 230px;
+}
+.horizontal-pipeline--large {
+  min-height: 660px;
+  grid-template-columns: minmax(0, 1.1fr) minmax(165px, 0.6fr) minmax(0, 1.5fr);
+  padding-block: 70px;
+}
+.horizontal-pipeline--large .horizontal-output--tiktok .horizontal-preview {
+  max-width: 245px;
+}
+.horizontal-pipeline--large .horizontal-output--facebook .horizontal-preview {
+  max-width: 255px;
+}
+.horizontal-pipeline--large .horizontal-output--msn .horizontal-preview {
+  max-width: 310px;
+}
+.horizontal-pipeline--large .horizontal-team-mark {
+  width: 110px;
+  height: 110px;
+  padding: 29px;
+}
+.horizontal-pipeline--large .horizontal-team li {
+  font-size: 14px;
+}
+@media (max-width: 850px) {
+  .horizontal-pipeline,
+  .horizontal-pipeline--large {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding-block: 30px;
+    min-height: 0;
+  }
+  .horizontal-source {
+    width: min(100%, 520px);
+    margin: auto;
+  }
+  .horizontal-connections {
+    display: none;
+  }
+  .horizontal-team:before,
+  .horizontal-team:after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    height: 25px;
+    border-left: 3px solid #b8774b;
+  }
+  .horizontal-team:before {
+    top: -32px;
+  }
+  .horizontal-team:after {
+    bottom: -32px;
+  }
+  .horizontal-team ul {
+    width: max-content;
+    margin: auto;
+  }
+  .horizontal-outputs {
+    max-width: 580px;
+    width: 100%;
+    margin: auto;
+    gap: 22px;
+  }
+  .horizontal-output .horizontal-preview {
+    max-width: none !important;
+  }
+  .horizontal-platform {
+    font-size: 13px;
+  }
+}
+
+.horizontal-output--facebook {
+  grid-column: 1;
+  grid-row: 1;
+}
+.horizontal-output--msn {
+  grid-column: 1;
+  grid-row: 2;
+}
