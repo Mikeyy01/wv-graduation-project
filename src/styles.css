@@ -3268,3 +3268,52 @@ button.pipeline-platform-icon:focus-visible { outline: 3px solid var(--orange); 
  .platform-popup-columns { grid-template-columns: 1fr; gap: 24px; }
  .platform-popup-intro { font-size: 16px; margin: 24px 0; }
 }
+
+/* Fit the opening composition below the header on laptop-height viewports.
+   Keep natural overflow for very short windows and the stacked mobile layout. */
+@media (min-width: 761px) {
+  .hero {
+    --hero-padding: clamp(16px, 3svh, 40px);
+    --hero-network-gap: clamp(84px, 10svh, 114px);
+    --hero-media-height: calc(100svh - var(--header-height) - var(--hero-padding) * 2);
+    min-height: calc(100svh - var(--header-height));
+    padding-block: var(--hero-padding);
+  }
+
+  .hero h1 {
+    font-size: clamp(40px, min(4.7vw, 8svh), 72px);
+  }
+
+  .hero-copy > p {
+    margin-top: clamp(16px, 2.5svh, 28px);
+  }
+
+  .hero .button-row,
+  .hero-reassurance {
+    margin-top: clamp(18px, 3svh, 30px);
+  }
+
+  .hero .distribution-hero {
+    /* Reserve the labels, team connector and caption, then size the two
+       aspect-ratio previews to the remaining height. No page-wide scaling. */
+    width: min(100%, max(280px, calc((var(--hero-media-height) - var(--hero-network-gap) - 115px) * 1.05)));
+    max-width: 610px;
+    margin-inline: auto;
+  }
+
+  .hero .preview-network {
+    padding-top: var(--hero-network-gap);
+  }
+
+  .hero .local-original-preview {
+    min-height: 0;
+  }
+
+  .hero .preview-funnel-team {
+    top: clamp(18px, 3svh, 26px);
+  }
+
+  .hero .platform-preview-fan {
+    padding: 8px 0 28px;
+  }
+}
