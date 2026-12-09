@@ -229,7 +229,7 @@ export function useHeroReveal(root: RefObject<HTMLDivElement | null>) {
         rotation: (index: number) => (index < 2 ? 3 : -3),
       });
       gsap.set(badges, { autoAlpha: 0, scale: 0.55 });
-      if (caption) gsap.set(caption, { autoAlpha: 0, y: -46 });
+      if (caption) gsap.set(caption, { autoAlpha: 0, y: 18 });
       writeCount(0);
       observer.observe(source);
       observer.observe(region);

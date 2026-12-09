@@ -47,13 +47,17 @@ export function VideoHero() {
         </div>
       </div>
       <FacebookPreviewStack example={v} revealPhase={phase} />
-      <p className="hero-platform-count">
-        <span>On Over</span>{" "}
-        <strong>
-          <span className="hero-platform-number">30</span>
-        </strong>{" "}
-        <span>Platforms</span>
-      </p>
+      <div className="hero-platform-caption">
+        <p className="hero-platform-count">
+          <span className="hero-platform-copy">
+            <span>On Over</span>{" "}
+            <strong>
+              <span className="hero-platform-number">30</span>
+            </strong>{" "}
+            <span>Platforms</span>
+          </span>
+        </p>
+      </div>
     </div>
   );
 }
