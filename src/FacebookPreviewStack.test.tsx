@@ -187,7 +187,7 @@ it("uses a local original clip linked to YouTube instead of loading an embed", (
   ).toBe(youtubeUrl(videoExamples[0]));
   expect(screen.getByText("Our team")).toBeTruthy();
   expect(container.querySelector(".hero-platform-count")?.textContent).toBe(
-    "On Over 30+ Platforms",
+    "On Over 30 Platforms",
   );
   expect(container.querySelectorAll("video")).toHaveLength(6);
 });

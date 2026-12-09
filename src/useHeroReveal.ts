@@ -18,7 +18,6 @@ export function useHeroReveal(root: RefObject<HTMLDivElement | null>) {
     const tools = region.querySelector<HTMLElement>(".preview-team-tools")!;
     const caption = region.querySelector<HTMLElement>(".hero-platform-count");
     const number = caption?.querySelector<HTMLElement>(".hero-platform-number");
-    const plus = caption?.querySelector<HTMLElement>(".hero-platform-plus");
     const count = { value: 0 };
     const writeCount = (value: number) => {
       const text = String(Math.max(0, Math.min(30, Math.floor(value))));
@@ -38,7 +37,6 @@ export function useHeroReveal(root: RefObject<HTMLDivElement | null>) {
       ...cards,
       ...badges,
       ...(caption ? [caption] : []),
-      ...(plus ? [plus] : []),
     ];
     let timeline: gsap.core.Timeline | null = null;
     let started = false;
@@ -175,12 +173,6 @@ export function useHeroReveal(root: RefObject<HTMLDivElement | null>) {
             },
             4.5,
           );
-        if (plus)
-          timeline.to(
-            plus,
-            { autoAlpha: 1, x: 0, duration: 0.22, ease: "power2.out" },
-            5.65,
-          );
       }
     }
 
@@ -239,7 +231,6 @@ export function useHeroReveal(root: RefObject<HTMLDivElement | null>) {
       gsap.set(badges, { autoAlpha: 0, scale: 0.55 });
       if (caption) gsap.set(caption, { autoAlpha: 0, y: -46 });
       writeCount(0);
-      if (plus) gsap.set(plus, { autoAlpha: 0, x: -3 });
       observer.observe(source);
       observer.observe(region);
       resize.observe(region);

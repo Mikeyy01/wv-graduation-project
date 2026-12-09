@@ -3296,7 +3296,7 @@ button.pipeline-platform-icon:focus-visible { outline: 3px solid var(--orange); 
   .hero .distribution-hero {
     /* Reserve the labels, team connector and caption, then size the two
        aspect-ratio previews to the remaining height. No page-wide scaling. */
-    width: min(100%, max(280px, calc((var(--hero-media-height) - var(--hero-network-gap) - 115px) * 1.05)));
+    width: min(100%, max(260px, calc((var(--hero-media-height) - var(--hero-network-gap) - 115px) * 1.05)));
     max-width: 610px;
     margin-inline: auto;
   }
@@ -3305,15 +3305,17 @@ button.pipeline-platform-icon:focus-visible { outline: 3px solid var(--orange); 
     padding-top: var(--hero-network-gap);
   }
 
-  .hero .local-original-preview {
-    min-height: 0;
-  }
-
   .hero .preview-funnel-team {
     top: clamp(18px, 3svh, 26px);
   }
 
   .hero .platform-preview-fan {
     padding: 8px 0 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero h1 {
+    font-size: clamp(32px, 10vw, 46px);
   }
 }

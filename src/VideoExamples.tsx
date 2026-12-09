@@ -51,7 +51,6 @@ export function VideoHero() {
         <span>On Over</span>{" "}
         <strong>
           <span className="hero-platform-number">30</span>
-          <span className="hero-platform-plus">+</span>
         </strong>{" "}
         <span>Platforms</span>
       </p>

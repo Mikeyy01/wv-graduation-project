@@ -32,7 +32,6 @@ function Demo() {
         On Over{" "}
         <strong>
           <span className="hero-platform-number">30</span>
-          <span className="hero-platform-plus">+</span>
         </strong>{" "}
         Platforms
       </p>

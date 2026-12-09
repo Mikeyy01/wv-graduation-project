@@ -60,11 +60,8 @@
 .hero-platform-number {
   display: inline-block;
   width: 2ch;
-  text-align: right;
+  text-align: center;
   font-variant-numeric: tabular-nums;
-}
-.hero-platform-plus {
-  display: inline-block;
 }
 .local-original-preview {
   position: relative;
@@ -86,6 +83,7 @@
   margin-bottom: 8px;
 }
 .distribution-hero .original-preview {
+  min-height: 0;
   box-shadow:
     0 20px 38px -19px #090c1759,
     0 3px 8px #090c170d;
