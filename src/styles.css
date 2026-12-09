@@ -1442,6 +1442,16 @@ section {
 .responsibilities h3 {
   font-size: 30px;
 }
+.responsibilities-section {
+  --muted: #c8c6c3;
+  --line: #414754;
+}
+.responsibilities-section .responsibilities > div {
+  border-top-color: #59606e;
+}
+.responsibilities-section .check-list svg {
+  color: var(--orange);
+}
 .terms-strip {
   display: grid;
   grid-template-columns: 1fr 1fr auto;

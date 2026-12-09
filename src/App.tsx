@@ -115,8 +115,8 @@ function Home() {
       </section>
       <CreatorShowcase />
 
-      <div className="brand-surface">
-        <BrandWaves variant="vertical" className="brand-waves--edge" />
+      <div className="dark-section brand-surface responsibilities-section">
+        <BrandWaves tone="dark" variant="vertical" className="brand-waves--edge" />
         <section className="wrap section-space">
           <div className="section-heading">
             <h2>
@@ -150,7 +150,7 @@ function Home() {
       </div>
       <div className="brand-surface">
         <BrandWaves className="brand-waves--edge" />
-        <section className="wrap faq-preview">
+        <section className="wrap faq-preview faq-preview--standalone">
           <h2>
             A few things
             <br />
