@@ -1,13 +1,44 @@
-import { useState } from "react";
-import { Routes, Route, Link, useParams } from "react-router-dom";
-import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
-import { Header, Footer, CTA, ButtonLink, CreatorGrid, FAQList, Responsibilities, PlatformLogo, PlatformBadge, asset } from "./components";
-import { platforms, creatorCases } from "./data";
+import { useEffect, useRef, useState } from "react";
+import {
+  Routes,
+  Route,
+  Link,
+  useSearchParams,
+  useParams,
+} from "react-router-dom";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  CheckCircle2,
+  Mail,
+  Phone,
+  CalendarDays,
+  MessageSquare,
+  ShieldCheck,
+} from "lucide-react";
+import {
+  Header,
+  Footer,
+  CTA,
+  ButtonLink,
+  CreatorGrid,
+  FAQList,
+  Responsibilities,
+  PlatformLogo,
+  PlatformBadge,
+  asset,
+} from "./components";
+import { platforms, creatorCases, faqs } from "./data";
 import { platformDetails } from "./platformDetails";
 import { PlatformPopupProvider, usePlatformPopup } from "./PlatformPopup";
-
-
-import { VideoHero, RealVideoComparison, VideoPlaybackProvider } from "./VideoExamples";
+import { emptyInquiry, validateInquiry } from "./validation";
+import type { Inquiry, InquiryErrors } from "./validation";
+import {
+  VideoHero,
+  RealVideoComparison,
+  VideoPlaybackProvider,
+} from "./VideoExamples";
 import { Distribution } from "./Distribution";
 import { CaseCharts } from "./CaseCharts";
 import { CaseRedistribution } from "./CaseRedistribution";
@@ -15,7 +46,6 @@ import { SmoothScroll } from "./SmoothScroll";
 import { PageTransition } from "./PageTransition";
 import { BrandWaves } from "./BrandWaves";
 import { CreatorShowcase } from "./CreatorShowcase";
-
 
 function Home() {
   return (
@@ -134,7 +164,6 @@ function Home() {
   );
 }
 
-
 function HowItWorks() {
   return (
     <>
@@ -218,7 +247,6 @@ function HowItWorks() {
   );
 }
 
-
 function Work() {
   return (
     <>
@@ -253,7 +281,6 @@ function Work() {
     </>
   );
 }
-
 
 function CaseStudy() {
   const { slug } = useParams();
@@ -347,7 +374,6 @@ function CaseStudy() {
   );
 }
 
-
 function Platforms() {
   const openPlatform = usePlatformPopup();
   const [filter, setFilter] = useState("All");
@@ -409,6 +435,456 @@ function Platforms() {
   );
 }
 
+function FAQs() {
+  return (
+    <>
+      <section className="wrap page-intro">
+        <h1>
+          Get the details
+          <br />
+          <span>before you decide.</span>
+        </h1>
+        
+      </section>
+      <section className="wrap faq-page">
+        {[...new Set(faqs.map((f) => f.group))].map((group) => (
+          <div className="faq-group" key={group}>
+            <h2>{group}</h2>
+            <FAQList group={group} />
+          </div>
+        ))}
+        <div className="question-not-found">
+          <h2>Still have a question?</h2>
+          
+          <ButtonLink to="/contact">Contact us</ButtonLink>
+        </div>
+      </section>
+    </>
+  );
+}
+
+function About() {
+  return (
+    <>
+      <section className="wrap page-intro">
+        <h1>
+          People behind
+          <br />
+          <span>your next platform.</span>
+        </h1>
+        <p>
+          Editors, publishers and partnership specialists helping your existing videos reach new audiences.
+        </p>
+      </section>
+      <section className="wrap team-photo">
+        <img
+          src={asset("team-belgrade.webp")}
+          alt="Members of the WildVision team together in their Belgrade workspace"
+        />
+      </section>
+      <section className="wrap section-space about-story">
+        <div>
+          <h2>
+            A team, not
+            <br />
+            another tool to manage.
+          </h2>
+          <p>
+            You bring your content and creative direction. We bring the editing
+            and distribution work needed to reach additional platforms.
+          </p>
+          <Link className="text-link" to="/how-it-works">
+            See the responsibilities
+            <ArrowRight size={18} />
+          </Link>
+        </div>
+      </section>
+      <section className="wrap directors-section">
+        <h2>Meet the directors.</h2>
+        <div className="directors-grid">
+          <article className="director-card">
+            <img src={asset("alex-chavez-munoz.webp")} alt="Alex Chavez-Munoz" loading="lazy" />
+            <h3>Alex Chavez-Munoz</h3><p>Director of Partnerships</p>
+            <a className="text-link" href="https://uk.linkedin.com/in/alexchavez-munoz" target="_blank" rel="noreferrer" aria-label="Connect with Alex Chavez-Munoz on LinkedIn (new tab)">LinkedIn <ArrowUpRight size={17} /></a>
+          </article>
+          <article className="director-card">
+            <img src={asset("andrew-ghisoni.webp")} alt="Andrew Ghisoni" loading="lazy" />
+            <h3>Andrew Ghisoni</h3><p>Director of Finance & Technology</p>
+            <a className="text-link" href="https://linkedin.com/in/ghisoni" target="_blank" rel="noreferrer" aria-label="Connect with Andrew Ghisoni on LinkedIn (new tab)">LinkedIn <ArrowUpRight size={17} /></a>
+          </article>
+          <article className="director-card">
+            <img src={asset("jason-ghisoni.webp")} alt="Jason Ghisoni" loading="lazy" />
+            <h3>Jason Ghisoni</h3><p>Director of Operations</p>
+            <a className="text-link" href="https://linkedin.com/in/jason-ghisoni" target="_blank" rel="noreferrer" aria-label="Connect with Jason Ghisoni on LinkedIn (new tab)">LinkedIn <ArrowUpRight size={17} /></a>
+          </article>
+          <article className="director-card">
+            <img src={asset("laura-edwards.webp")} alt="Laura Edwards" loading="lazy" />
+            <h3>Laura Edwards</h3><p>Director of Commercial</p>
+            <a className="text-link" href="https://www.linkedin.com/in/laura-edwards-4b85078/" target="_blank" rel="noreferrer" aria-label="Connect with Laura Edwards on LinkedIn (new tab)">LinkedIn <ArrowUpRight size={17} /></a>
+          </article>
+        </div>
+      </section>
+      <CTA />
+    </>
+  );
+}
+
+function Agencies() {
+  return (
+    <>
+      <section className="wrap page-intro">
+        <h1>
+          More for your creators.
+          <br />
+          <span>Less extra coordination.</span>
+        </h1>
+        <p>
+          Grow your creators’ reach with one editing and distribution team.
+        </p>
+      </section>
+      <section className="wrap agency-layout">
+        <div>
+          <h2>
+            Start with your roster
+            <br />
+            and your priorities.
+          </h2>
+          <ul className="check-list">
+            {[
+              "Discuss one creator or several creators in the same conversation.",
+              "Clarify who owns the content and who can approve edits.",
+              "Agree on platform selection, access, reporting and commercial terms.",
+            ].map((x) => (
+              <li key={x}>
+                <Check />
+                {x}
+              </li>
+            ))}
+          </ul>
+          <ButtonLink to="/contact?role=agency">
+            Discuss your creators
+          </ButtonLink>
+        </div>
+        <div className="agency-visual">
+          {creatorCases.map((c) => (
+            <div key={c.name}>
+              <img src={asset(c.image)} alt="" />
+              <span>
+                {c.name}
+                <small>{c.topic}</small>
+              </span>
+              <Check />
+            </div>
+          ))}
+          <p>A shared plan, with each creator’s direction respected.</p>
+        </div>
+      </section>
+      <CTA />
+    </>
+  );
+}
+
+function Contact() {
+  const [params, setParams] = useSearchParams();
+  const call = params.get("type") === "call";
+  const [values, setValues] = useState<Inquiry>({
+    ...emptyInquiry,
+    role: params.get("role") === "agency" ? "Agency" : "",
+  });
+  const [errors, setErrors] = useState<InquiryErrors>({});
+  const [complete, setComplete] = useState(false);
+  const [pending, setPending] = useState(false);
+  const summaryRef = useRef<HTMLDivElement>(null);
+  const confirmationRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (complete) confirmationRef.current?.focus();
+  }, [complete]);
+  function change(name: keyof Inquiry, value: string) {
+    setValues((v) => ({ ...v, [name]: value }));
+    setErrors((e) => ({ ...e, [name]: undefined }));
+  }
+  function chooseCall(next: boolean) {
+    const p = new URLSearchParams(params);
+    if (next) p.set("type", "call");
+    else p.delete("type");
+    setParams(p, { replace: true });
+    setErrors({});
+    setComplete(false);
+  }
+  function submit(e: React.FormEvent) {
+    e.preventDefault();
+    const next = validateInquiry(values, call);
+    setErrors(next);
+    if (Object.keys(next).length) {
+      requestAnimationFrame(() => summaryRef.current?.focus());
+      return;
+    }
+    setPending(true);
+    window.setTimeout(() => {
+      setPending(false);
+      setComplete(true);
+    }, 450);
+  }
+  const errorEntries = Object.entries(errors).filter(([, v]) => v);
+  const field = (
+    name: keyof Inquiry,
+    label: string,
+    type = "text",
+    optional = false,
+  ) => (
+    <div className="field">
+      <label htmlFor={name}>
+        {label}
+        {optional ? <span> (optional)</span> : <span> (required)</span>}
+      </label>
+      <input
+        id={name}
+        name={name}
+        type={type}
+        required={!optional}
+        autoComplete={
+          name === "name" ? "name" : name === "email" ? "email" : "off"
+        }
+        value={values[name]}
+        onChange={(e) => change(name, e.target.value)}
+        aria-invalid={Boolean(errors[name])}
+        aria-describedby={errors[name] ? `${name}-error` : undefined}
+      />
+      {errors[name] && (
+        <p id={`${name}-error`} className="field-error">
+          {errors[name]}
+        </p>
+      )}
+    </div>
+  );
+  return (
+    <>
+      <section className="wrap page-intro contact-intro">
+        <h1>
+          Let’s see what’s
+          <br />
+          <span>possible for your content.</span>
+        </h1>
+        <p>
+          Share your channel. We’ll discuss the fit before you commit.
+        </p>
+      </section>
+      <section className="wrap contact-layout">
+        <div className="contact-context">
+          <h2>Start with a conversation.</h2>
+          <ol className="contact-steps">
+            <li>
+              <span>1</span>
+              <div>
+                <h3>Share your channel</h3>
+                <p>
+                  A public link is enough to start. No passwords or account
+                  access.
+                </p>
+              </div>
+            </li>
+            <li>
+              <span>2</span>
+              <div>
+                <h3>Talk through the fit</h3>
+                <p>
+                  Discuss platforms, the work involved and what you want to
+                  achieve.
+                </p>
+              </div>
+            </li>
+            <li>
+              <span>3</span>
+              <div>
+                <h3>Review the terms</h3>
+                <p>
+                  Agree on rights, approvals and the revenue split before work
+                  begins.
+                </p>
+              </div>
+            </li>
+          </ol>
+          <div className="direct-contact">
+            <h3>Prefer to reach out directly?</h3>
+            <a href="mailto:hello@wildvision.io">
+              <Mail size={20} />
+              hello@wildvision.io
+            </a>
+            <a href="tel:+441202029345">
+              <Phone size={20} />
+              +44 1202 029345
+            </a>
+            <Link to="/about">
+              Meet the team
+              <ArrowUpRight size={16} />
+            </Link>
+          </div>
+        </div>
+        <div className="contact-form-panel">
+          {complete ? (
+            <div
+              className="confirmation"
+              ref={confirmationRef}
+              tabIndex={-1}
+              role="status"
+            >
+              <CheckCircle2 size={48} />
+              <h2>
+                {call
+                  ? "Your call request is ready."
+                  : "Your inquiry is ready."}
+              </h2>
+              <p>
+                {call
+                  ? "The team would reply by email to agree on a time. This is a call request, not a confirmed booking."
+                  : "The team would review your channel and reply by email to discuss the fit and answer your question."}
+              </p>
+              <p className="simulation-note">
+                This prototype has not sent your details or booked a call.
+              </p>
+              <button className="button" onClick={() => setComplete(false)}>
+                Back to your details
+              </button>
+            </div>
+          ) : (
+            <>
+              <div
+                className="contact-toggle"
+                role="group"
+                aria-label="Choose how to contact us"
+              >
+                <button aria-pressed={!call} onClick={() => chooseCall(false)}>
+                  <MessageSquare size={18} />
+                  Send an inquiry
+                </button>
+                <button aria-pressed={call} onClick={() => chooseCall(true)}>
+                  <CalendarDays size={18} />
+                  Request a call
+                </button>
+              </div>
+              <h2>
+                {call ? "Find a time to talk." : "Tell us a little about you."}
+              </h2>
+              <p className="small-copy">
+                Required fields are labeled. Please do not include passwords or
+                confidential information.
+              </p>
+              <form onSubmit={submit} noValidate>
+                {errorEntries.length > 0 && (
+                  <div
+                    className="error-summary"
+                    tabIndex={-1}
+                    ref={summaryRef}
+                    role="alert"
+                  >
+                    <h3>Check these details</h3>
+                    <ul>
+                      {errorEntries.map(([key, message]) => (
+                        <li key={key}>
+                          <a
+                            href={`#${key}`}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              document.getElementById(key)?.focus();
+                            }}
+                          >
+                            {message}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                <div className="form-two">
+                  {field("name", "Name")}
+                  {field("email", "Email address", "email")}
+                </div>
+                <div className="field">
+                  <label htmlFor="role">
+                    I am a… <span>(required)</span>
+                  </label>
+                  <select
+                    id="role"
+                    value={values.role}
+                    onChange={(e) => change("role", e.target.value)}
+                    required
+                    aria-invalid={Boolean(errors.role)}
+                    aria-describedby={errors.role ? "role-error" : undefined}
+                  >
+                    <option value="">Choose an option</option>
+                    {[
+                      "Content creator",
+                      "Creator manager",
+                      "Agency",
+                      "Other",
+                    ].map((r) => (
+                      <option key={r}>{r}</option>
+                    ))}
+                  </select>
+                  {errors.role && (
+                    <p id="role-error" className="field-error">
+                      {errors.role}
+                    </p>
+                  )}
+                </div>
+                {field(
+                  "channel",
+                  "Public channel or website link",
+                  "url",
+                  true,
+                )}
+                {call &&
+                  field("availability", "Preferred day / time and time zone")}
+                <div className="field">
+                  <label htmlFor="message">
+                    {call
+                      ? "What would you like to discuss?"
+                      : "What would you like to know?"}{" "}
+                    <span>(optional)</span>
+                  </label>
+                  <textarea
+                    id="message"
+                    rows={4}
+                    value={values.message}
+                    onChange={(e) => change("message", e.target.value)}
+                  />
+                </div>
+                <p className="small-copy privacy-note">
+                  <ShieldCheck size={18} />
+                  Your contact details are for responding to this inquiry.{" "}
+                  <a
+                    href="https://wildvision.io/privacy"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Privacy policy (new tab)
+                  </a>
+                </p>
+                <button
+                  className="button submit-button"
+                  disabled={pending}
+                  type="submit"
+                >
+                  {pending
+                    ? "Preparing…"
+                    : call
+                      ? "Request a call"
+                      : "Send inquiry"}
+                  <ArrowUpRight size={18} />
+                </button>
+                {call && (
+                  <p className="small-copy">
+                    We’ll need to agree on a time before a call is booked.
+                  </p>
+                )}
+              </form>
+            </>
+          )}
+        </div>
+      </section>
+    </>
+  );
+}
 
 function NotFound() {
   return (
@@ -438,6 +914,11 @@ export default function App() {
                   <Route path="/our-work" element={<Work />} />
                   <Route path="/our-work/:slug" element={<CaseStudy />} />
                   <Route path="/platforms" element={<Platforms />} />
+                  
+                  <Route path="/faqs" element={<FAQs />} />
+                  <Route path="/about" element={<About />} />
+                  <Route path="/agencies" element={<Agencies />} />
+                  <Route path="/contact" element={<Contact />} />
                   <Route path="*" element={<NotFound />} />
                 </Routes>
               </main>
