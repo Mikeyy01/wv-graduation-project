@@ -55,15 +55,13 @@ function Home() {
         <div className="wrap hero">
           <div className="hero-copy">
             <h1>
-              Your content.
+              Earn more from
               <br />
-              New audiences.
-              <br />
-              <span>More ways to earn.</span>
+              <span>the videos you
+              <br />already make</span>
             </h1>
             <p>
-              Our team edits and publishes videos you’ve already made, helping
-              you earn from more platforms while you keep creating.
+              Our team edits and publishes your existing videos on more platforms.
             </p>
             <div className="button-row">
               <ButtonLink to="/contact">Discuss a partnership</ButtonLink>
@@ -95,13 +93,11 @@ function Home() {
         <div className="wrap section-space">
           <div className="section-heading">
             <h2>
-              One library.
+              Take your videos
               <br />
-              More places to be seen.
+              to more platforms
             </h2>
-            <p>
-              Your existing videos, edited for each platform.
-            </p>
+
           </div>
           <Distribution />
           <div className="section-bottom">
@@ -120,12 +116,10 @@ function Home() {
         <section className="wrap section-space">
           <div className="section-heading">
             <h2>
-              Extra output.
-              <br />A clear split of the work.
+              Here’s how we
+              <br />share the work
             </h2>
-            <p>
-              We handle the extra publishing. You agree on the approvals.
-            </p>
+
           </div>
           <Responsibilities />
           <div className="terms-strip">
@@ -152,9 +146,9 @@ function Home() {
         <BrandWaves className="brand-waves--edge" />
         <section className="wrap faq-preview faq-preview--standalone">
           <h2>
-            A few things
+            Your questions
             <br />
-            you may be wondering.
+            answered
           </h2>
           <FAQList limit={4} />
         </section>
@@ -169,13 +163,11 @@ function HowItWorks() {
     <>
       <section className="wrap page-intro">
         <h1>
-          You make the videos.
+          How we help your videos
           <br />
-          <span>We take them further.</span>
+          <span>reach new audiences</span>
         </h1>
-        <p>
-          Our team edits and distributes the videos you’ve already made.
-        </p>
+
       </section>
       <section className="dark-section brand-surface"><BrandWaves tone="dark" />
         <div className="wrap section-space">
@@ -188,9 +180,7 @@ function HowItWorks() {
           <br />
           to the right format.
         </h2>
-        <p className="section-lead">
-          One video. Several platform-ready edits.
-        </p>
+
         <RealVideoComparison />
       </section>
       <section className="tinted-section brand-surface"><BrandWaves variant="vertical" />
@@ -207,7 +197,7 @@ function HowItWorks() {
             <li>
               <h3>Talk through the fit</h3>
               <p>
-                Share your channel and goals. We’ll discuss the fit.
+                Tell us about your channel and what you want to achieve.
               </p>
             </li>
             <li>
@@ -236,9 +226,9 @@ function HowItWorks() {
       </section>
       <section className="wrap faq-preview faq-preview--standalone">
         <h2>
-          Keep control.
+          What to know
           <br />
-          Ask the practical questions.
+          before you start
         </h2>
         <FAQList limit={5} />
       </section>
@@ -252,9 +242,9 @@ function Work() {
     <>
       <section className="wrap page-intro">
         <h1>
-          Same creator.
+          See what we do
           <br />
-          <span>A new chapter for their content.</span>
+          <span>with creators’ content</span>
         </h1>
         <p>
           See the original content, our edits and the results.
@@ -263,14 +253,7 @@ function Work() {
       <section className="wrap work-section">
         <CreatorGrid />
         <div className="work-explainer">
-          <h2>
-            A familiar face is only
-            <br />
-            part of the story.
-          </h2>
-          <p>
-            Explore what our team changed and how the content performed.
-          </p>
+
           <Link className="text-link" to="/how-it-works">
             Understand the process
             <ArrowRight size={18} />
@@ -420,12 +403,12 @@ function Platforms() {
         </div>
         <div className="platform-note">
           <h2>
-            One conversation.
+            Find the right platforms
             <br />
-            Several possibilities.
+            for your content
           </h2>
           <p>
-            Share your channel. We’ll find the right fit.
+            Start by sharing your channel with our team.
           </p>
           <ButtonLink to="/contact">Discuss the right platforms</ButtonLink>
         </div>
@@ -468,9 +451,9 @@ function About() {
     <>
       <section className="wrap page-intro">
         <h1>
-          People behind
+          Meet the people
           <br />
-          <span>your next platform.</span>
+          <span>working on your content</span>
         </h1>
         <p>
           Editors, publishers and partnership specialists helping your existing videos reach new audiences.
@@ -485,13 +468,12 @@ function About() {
       <section className="wrap section-space about-story">
         <div>
           <h2>
-            A team, not
+            Our team handles
             <br />
-            another tool to manage.
+            the editing and publishing
           </h2>
           <p>
-            You bring your content and creative direction. We bring the editing
-            and distribution work needed to reach additional platforms.
+            We work with your existing videos and agree on the creative direction with you.
           </p>
           <Link className="text-link" to="/how-it-works">
             See the responsibilities
@@ -534,9 +516,9 @@ function Agencies() {
     <>
       <section className="wrap page-intro">
         <h1>
-          More for your creators.
+          Reach more audiences
           <br />
-          <span>Less extra coordination.</span>
+          <span>with your creators</span>
         </h1>
         <p>
           Grow your creators’ reach with one editing and distribution team.
@@ -666,7 +648,7 @@ function Contact() {
           <span>possible for your content.</span>
         </h1>
         <p>
-          Share your channel. We’ll discuss the fit before you commit.
+          Share your channel to discuss a partnership.
         </p>
       </section>
       <section className="wrap contact-layout">
@@ -678,8 +660,7 @@ function Contact() {
               <div>
                 <h3>Share your channel</h3>
                 <p>
-                  A public link is enough to start. No passwords or account
-                  access.
+                  Start with a public channel link; no passwords needed.
                 </p>
               </div>
             </li>

@@ -77,6 +77,8 @@ export function FacebookPreviewStack({
   const team = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
   const [scrolling, setScrolling] = useState(false);
+  const [focusedPlatform, setFocusedPlatform] = useState<string | null>(null);
+  const remeasure = useRef<() => void>(() => {});
   const [network, setNetwork] = useState({
     width: 600,
     height: 410,
@@ -151,14 +153,30 @@ export function FacebookPreviewStack({
         paths,
       });
     };
+    remeasure.current = measure;
     const observer = new ResizeObserver(measure);
     observer.observe(region);
     region
       .querySelectorAll(".platform-preview,.preview-platform-mark")
       .forEach((el) => observer.observe(el));
     measure();
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      remeasure.current = () => {};
+    };
   }, []);
+
+  // Follow the moving logos only during the short hover transition.
+  useLayoutEffect(() => {
+    let frame = 0;
+    const until = performance.now() + (reducedMotion ? 0 : 320);
+    const update = () => {
+      remeasure.current();
+      if (performance.now() < until) frame = requestAnimationFrame(update);
+    };
+    update();
+    return () => cancelAnimationFrame(frame);
+  }, [focusedPlatform, reducedMotion]);
 
   return (
     <div className="facebook-preview-stack">
@@ -207,12 +225,21 @@ export function FacebookPreviewStack({
         </div>
         <div
           className="platform-preview-fan"
+          data-focused={revealPhase === "complete" ? focusedPlatform : undefined}
+          onPointerLeave={() => setFocusedPlatform(null)}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) setFocusedPlatform(null);
+          }}
           inert={!cardsReady}
           aria-label="One video adapted for different platforms"
         >
           {destinations.map((platform) => (
             <div
               key={platform.slug}
+              onPointerEnter={(event) => {
+                if (!platform.muted && event.pointerType !== "touch") setFocusedPlatform(platform.slug);
+              }}
+              onFocus={() => { if (!platform.muted) setFocusedPlatform(platform.slug); }}
               className={`platform-preview platform-preview--${platform.slug} ${platform.muted ? "platform-preview--distant" : ""}`}
               style={
                 { "--preview-ratio": platform.ratio } as React.CSSProperties

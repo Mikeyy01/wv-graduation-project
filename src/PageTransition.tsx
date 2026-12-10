@@ -5,7 +5,7 @@ import type { Location } from "react-router-dom";
 import { gsap } from "gsap";
 import "./page-transition.css";
 
-/** Keep the old page visible until the orange wipe covers the viewport. */
+/** Offset orange slices cover the old page before the destination is revealed. */
 export function PageTransition({
   children,
 }: {
@@ -21,7 +21,7 @@ export function PageTransition({
 
   useLayoutEffect(() => {
     const cover = overlay.current!;
-    const panel = curtain.current!;
+    const panels = Array.from(curtain.current!.children);
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     let timeline: gsap.core.Timeline | null = null;
 
@@ -35,7 +35,7 @@ export function PageTransition({
 
     function clearCover() {
       gsap.set(cover, { visibility: "hidden", pointerEvents: "none" });
-      gsap.set(panel, { x: 0, xPercent: -100 });
+      gsap.set(panels, { x: 0, xPercent: -100 });
     }
 
     function advance() {
@@ -50,7 +50,7 @@ export function PageTransition({
       }
 
       gsap.set(cover, { visibility: "visible", pointerEvents: "auto" });
-      gsap.set(panel, { x: 0, xPercent: -100 });
+      gsap.set(panels, { x: 0, xPercent: -100 });
       timeline = gsap.timeline({
         onComplete: () => {
           timeline = null;
@@ -59,12 +59,22 @@ export function PageTransition({
         },
       });
       timeline
-        .to(panel, { xPercent: 0, duration: 0.38, ease: "power3.inOut" })
+        .to(panels, {
+          xPercent: 0,
+          duration: 0.18,
+          stagger: { each: 0.012, from: "center" },
+          ease: "steps(3)",
+        })
         .call(() => showLatest(true))
         .to(
-          panel,
-          { xPercent: 100, duration: 0.42, ease: "power3.inOut" },
-          "+=0.06",
+          panels,
+          {
+            xPercent: 100,
+            duration: 0.2,
+            stagger: { each: 0.01, from: "edges" },
+            ease: "steps(4)",
+          },
+          "+=0.025",
         );
     }
 
@@ -95,7 +105,9 @@ export function PageTransition({
     <>
       {children(displayed)}
       <div className="page-transition" ref={overlay} aria-hidden="true">
-        <div className="page-transition-curtain" ref={curtain} />
+        <div className="page-transition-curtain" ref={curtain}>
+          {Array.from({ length: 8 }, (_, index) => <span key={index} />)}
+        </div>
       </div>
     </>
   );

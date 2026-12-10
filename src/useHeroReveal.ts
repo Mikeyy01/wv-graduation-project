@@ -80,7 +80,7 @@ export function useHeroReveal(root: RefObject<HTMLDivElement | null>) {
         0,
         (region.offsetHeight - source.offsetHeight) / 2,
       );
-      timeline = gsap.timeline({ onComplete: finish }).timeScale(1.25);
+      timeline = gsap.timeline({ onComplete: finish }).timeScale(1.85);
       timeline
         .to(
           source,

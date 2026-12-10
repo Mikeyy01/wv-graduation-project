@@ -1,7 +1,7 @@
 import { useId, useRef, useState } from "react";
-import { ArrowUpRight, Check } from "lucide-react";
-import { videoExamples, youtubeUrl } from "./videoData";
-import { LoopClip } from "./LoopVideo";
+import { Check } from "lucide-react";
+import { videoExamples } from "./videoData";
+import { YouTubePreview } from "./LoopVideo";
 import { PlatformBadge } from "./components";
 import { FacebookPreviewStack } from "./FacebookPreviewStack";
 import { HorizontalPipeline } from "./HorizontalPipeline";
@@ -25,25 +25,7 @@ export function VideoHero() {
             <PlatformBadge name="YouTube" />
             <span>Original video</span>
           </div>
-          <div className="original-preview local-original-preview">
-            <LoopClip
-              file="guga-youtube-1"
-              label="Guga Foods original video preview"
-              ratio="16 / 9"
-              showControls={false}
-              active={phase !== "pending"}
-            />
-            <a
-              className="preview-stack-post-link"
-              href={youtubeUrl(v)}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Open the original video on YouTube (new tab)"
-              title="View original on YouTube"
-            >
-              <ArrowUpRight size={17} aria-hidden="true" />
-            </a>
-          </div>
+          <YouTubePreview example={v} active={phase !== "pending"} />
         </div>
       </div>
       <FacebookPreviewStack example={v} revealPhase={phase} />

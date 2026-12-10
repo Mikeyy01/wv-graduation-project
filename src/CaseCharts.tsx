@@ -5,20 +5,24 @@ export type CaseSeries = {
   labels: string[];
   views: number[];
   audience: number[];
+  partnershipStartIndex: number;
 };
 // Every point is an illustrative fixture, not collected creator analytics.
 export const caseSeries: Record<string, CaseSeries> = {
   "guga-foods": {
+    partnershipStartIndex: 0,
     labels: ["Day 0", "Day 18", "Day 36", "Day 54", "Day 72", "Day 90"],
     views: [0, 85000, 230000, 510000, 840000, 1200000],
     audience: [42000, 43500, 47000, 51000, 56000, 60000],
   },
   xiaomanyc: {
+    partnershipStartIndex: 0,
     labels: ["Week 0", "Week 2", "Week 4", "Week 6", "Week 9", "Week 12"],
     views: [0, 60000, 185000, 390000, 610000, 860000],
     audience: [30000, 30900, 33000, 35500, 38500, 42000],
   },
   "hercules-candy": {
+    partnershipStartIndex: 0,
     labels: ["Week 0", "Week 1", "Week 2", "Week 4", "Week 6", "Week 8"],
     views: [0, 45000, 135000, 270000, 450000, 640000],
     audience: [14000, 14500, 15500, 17300, 19600, 22000],
@@ -56,7 +60,7 @@ function OutcomeChart({
     (kind === "views" ? 200000 : 10000);
   const left = 49,
     right = 18,
-    top = 18,
+    top = 42,
     bottom = 244;
   const times = series.labels.map((label) => Number(label.split(" ").at(-1)));
   const x = (i: number) =>
@@ -74,6 +78,7 @@ function OutcomeChart({
   const line = values
     .map((v, i) => `${i ? "L" : "M"} ${x(i)} ${y(v)}`)
     .join(" ");
+  const startX = x(series.partnershipStartIndex);
   function inspect(clientX: number, element: SVGSVGElement) {
     const bounds = element.getBoundingClientRect();
     const cursor = (clientX - bounds.left) / bounds.width * width;
@@ -99,7 +104,7 @@ function OutcomeChart({
         aria-valuemin={0}
         aria-valuemax={values.length - 1}
         aria-valuenow={point}
-        aria-valuetext={`${series.labels[point]}: ${values[point].toLocaleString("en-US")} ${units}`}
+        aria-valuetext={`${series.labels[point]}${point === series.partnershipStartIndex ? ", WildVision started" : ""}: ${values[point].toLocaleString("en-US")} ${units}`}
         onPointerMove={e => inspect(e.clientX, e.currentTarget)}
         onPointerDown={e => inspect(e.clientX, e.currentTarget)}
         onKeyDown={e => {
@@ -110,6 +115,7 @@ function OutcomeChart({
         aria-labelledby={`${id}-title ${id}-desc`}
       >
         <desc id={`${id}-desc`}>
+          WildVision started at {series.labels[series.partnershipStartIndex]}.{" "}
           {values
             .map(
               (v, i) =>
@@ -140,6 +146,11 @@ function OutcomeChart({
           className="chart-fill"
         />
         <path d={line} className="chart-line" />
+        <g className="chart-partnership-start">
+          <line x1={startX} x2={startX} y1={30} y2={bottom} />
+          <circle cx={startX} cy={30} r={4} />
+          <text x={startX + 9} y={24}>WildVision started</text>
+        </g>
         <line x1={x(point)} x2={x(point)} y1={top} y2={bottom} className="chart-hover-guide" />
         {values.map((v, i) => (
           <g key={i}>
@@ -203,7 +214,7 @@ export function CaseCharts({ creator }: { creator: CreatorCase }) {
             <tbody>
               {series.labels.map((label, i) => (
                 <tr key={label}>
-                  <th scope="row">{label}</th>
+                  <th scope="row">{label}{i === series.partnershipStartIndex && <span className="chart-start-note">WildVision started</span>}</th>
                   <td>{series.views[i].toLocaleString("en-US")}</td>
                   <td>{series.audience[i].toLocaleString("en-US")}</td>
                 </tr>

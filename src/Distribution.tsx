@@ -276,6 +276,7 @@ export function Distribution() {
         paused: true,
         ...(intro ? { onComplete: finish } : { repeat: -1, repeatDelay: 0.15 }),
       });
+      tl.timeScale(intro ? 1.45 : 1.15);
       timeline = tl;
       if (intro) {
         tl.to(

@@ -10,9 +10,19 @@
 .page-transition-curtain {
   position: absolute;
   inset: 0;
+  display: grid;
+  grid-template-rows: 12% 8% 18% 9% 17% 7% 18% 11%;
+}
+
+.page-transition-curtain > span {
   background: var(--orange);
   transform: translateX(-100%);
   will-change: transform;
+  margin-block: -1px;
+}
+
+.page-transition-curtain > span:nth-child(3n) {
+  background: #f65c18;
 }
 
 @media (prefers-reduced-motion: reduce) {

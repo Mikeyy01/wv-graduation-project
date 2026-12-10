@@ -254,51 +254,51 @@ export const faqs = [
   {
     group: "The service",
     q: "Is this software, or do people work on my videos?",
-    a: "WildVision is a team that edits and publishes your existing content for additional platforms. You are discussing a managed service, rather than subscribing to an automatic reposting tool.",
+    a: "Our team edits and publishes your existing videos for other platforms. Real people handle the work.",
   },
   {
     group: "The service",
     q: "Do I need to film more videos?",
-    a: "The core service starts with videos you have already made. You keep creating for your main channel; the team finds suitable ways to adapt your existing library. Any new production would need a separate discussion.",
+    a: "No, we start with videos you’ve already made while you keep creating for your main channel. Any new filming would be agreed separately.",
   },
   {
     group: "Money & terms",
     q: "What does it cost, and how is revenue shared?",
-    a: "WildVision describes its model as having no upfront fee, with revenue shared from the additional distribution. The percentage, eligible revenue and payment terms depend on the partnership and should be agreed before work begins. Earnings are not guaranteed.",
+    a: "There is no upfront fee. We agree on the revenue split and payment terms before starting. Earnings depend on performance and are not guaranteed.",
   },
   {
     group: "Your control",
     q: "Who owns my content?",
-    a: "You retain ownership of your content. The agreement needs to explain the permissions WildVision receives, the platforms covered and how the partnership can end. Ask to review those terms before giving access.",
+    a: "You keep ownership. Before starting, we agree on permissions, platforms and how either party can end the partnership.",
   },
   {
     group: "Your control",
     q: "Do I need to share account passwords?",
-    a: "You do not need to provide passwords to start a conversation. A public channel link is enough for the initial review. Any later account or library access should be explained and agreed before you grant it.",
+    a: "A public channel link is enough to start. Any account or library access is explained and agreed before you grant it.",
   },
   {
     group: "Your control",
     q: "Can I review the edits?",
-    a: "Discuss the approval process with the team before work starts, including tone, captions and any content that should not be used. The exact review arrangements should be part of your agreement.",
+    a: "We agree on the review process with you before starting, including tone, captions and any content we should avoid.",
   },
   {
     group: "Getting started",
     q: "Is my content suitable?",
-    a: "That depends on your video library, rights, format and the platforms you want to reach. Share your public channel link so the team can assess the fit. The fit is assessed individually.",
+    a: "Share your channel so we can review your videos, rights and format against each platform’s requirements.",
   },
   {
     group: "Getting started",
     q: "Can my content go to more than one platform?",
-    a: "Yes, the conversation can cover several destinations. You do not need to apply separately for each platform. The team will discuss which destinations fit your content and their platform requirements.",
+    a: "Yes, we can discuss several platforms in one conversation and choose those that suit your content.",
   },
   {
     group: "Getting started",
     q: "How soon would publishing begin?",
-    a: "The timeline depends on reviewing the library, agreeing on terms and arranging access and approvals. Ask for a realistic publishing schedule during your first conversation.",
+    a: "We agree on a schedule after reviewing your library, terms, access and approvals.",
   },
   {
     group: "Getting started",
     q: "What happens after I contact you?",
-    a: "The team reviews your channel and your question, then follows up to discuss the fit and possible next steps. If you request a call, a time still needs to be agreed; sending the request does not book an appointment.",
+    a: "We review your channel and follow up to discuss a partnership. If you request a call, we’ll agree on a time with you; the request is not a confirmed booking.",
   },
 ];

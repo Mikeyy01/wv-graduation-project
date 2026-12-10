@@ -180,9 +180,7 @@ export function Footer() {
         <div>
           <Brand />
           <p>
-            Keep creating.
-            <br />
-            We’ll take your content further.
+            Helping your videos reach more audiences.
           </p>
           <a href="mailto:hello@wildvision.io">hello@wildvision.io</a>
         </div>
@@ -257,14 +255,12 @@ export function CTA() {
           content do next?
         </h2>
         <div>
-          <p>
-            Let’s find the next audience for your videos.
-          </p>
+
           <ButtonLink to="/contact" secondary>
             Discuss a partnership
           </ButtonLink>
           <p className="small-copy">
-            Prefer a conversation?{" "}
+            {" "}
             <Link to="/contact?type=call">Request a call</Link>.
           </p>
         </div>

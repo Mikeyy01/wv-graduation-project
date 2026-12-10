@@ -17,14 +17,11 @@ export function CaseRedistribution({ slug }: { slug: string }) {
       <div className="wrap">
         <div className="case-edit-intro">
           <h2 id="case-edit-title">
-            One video.
+            How we adapt
             <br />
-            <span>Made for more.</span>
+            <span>the original video</span>
           </h2>
-          <p>
-            Follow {example.creator}’s original footage through our team and
-            into different platform formats.
-          </p>
+
         </div>
         <HorizontalPipeline example={example} large />
         <div className="case-edit-notes">
