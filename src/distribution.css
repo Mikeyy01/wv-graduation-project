@@ -263,6 +263,27 @@
   margin: 0;
   list-style: none;
 }
+.pipeline-destinations {
+  position: relative;
+  min-width: 0;
+}
+.pipeline-stage-label {
+  position: absolute;
+  left: 50%;
+  top: -62px;
+  translate: -50% 0;
+  width: max-content;
+  color: #ff9a68;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  line-height: 1.4;
+}
+.pipeline-stage-label--destinations {
+  top: -30px;
+  opacity: 0;
+  visibility: hidden;
+}
 .pipeline-platform {
   display: flex;
   flex-direction: column;
@@ -377,7 +398,7 @@
   .pipeline-map {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
     gap: 76px 24px;
-    padding: 20px 64px 0 20px;
+    padding: 68px 64px 0 20px;
     max-width: 660px;
     margin-inline: auto;
   }
@@ -408,12 +429,13 @@
     gap: 8px;
   }
   .pipeline-platforms {
-    grid-column: 1 / -1;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: none;
     height: auto;
     gap: 20px 64px;
   }
+  .pipeline-destinations { grid-column: 1 / -1; }
+  .pipeline-stage-label--destinations { top: -54px; }
   .pipeline-platform,
   .pipeline-platform:nth-child(-n + 7) {
     flex-direction: row;
@@ -464,7 +486,7 @@
 }
 @media (max-width: 480px) {
   .pipeline-map {
-    padding: 20px 46px 0 0;
+    padding: 68px 46px 0 0;
     column-gap: 16px;
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   }

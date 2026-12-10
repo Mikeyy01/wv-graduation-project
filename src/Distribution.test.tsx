@@ -140,26 +140,17 @@ describe("Distribution reveal and continuous pipeline", () => {
     expect(motion.timeline).not.toHaveBeenCalled();
   });
 
-  it("waits until the diagram enters view and preserves a manual pause through scrolling", () => {
+  it("waits for visibility and resumes after scrolling without manual controls", () => {
     render(<MemoryRouter><Distribution /></MemoryRouter>);
     visible(true, 0.05);
     expect(timelines[0].paused).toHaveBeenLastCalledWith(true);
     visible(true);
     expect(timelines[0].paused).toHaveBeenLastCalledWith(false);
-    fireEvent.click(
-      screen.getByRole("button", { name: "Pause distribution animation" }),
-    );
-    visible(false);
-    visible(true);
     fireEvent.scroll(window);
-    act(() => {
-      vi.advanceTimersByTime(200);
-    });
     expect(timelines[0].paused).toHaveBeenLastCalledWith(true);
-    fireEvent.click(
-      screen.getByRole("button", { name: "Play distribution animation" }),
-    );
+    act(() => vi.advanceTimersByTime(200));
     expect(timelines[0].paused).toHaveBeenLastCalledWith(false);
+    expect(screen.queryByRole("button", { name: /distribution animation/ })).toBeNull();
   });
 
   it("keeps its progress across a real resize without restarting on duplicate notifications", () => {
@@ -181,54 +172,30 @@ describe("Distribution reveal and continuous pipeline", () => {
     expect(timelines[1].paused).toHaveBeenLastCalledWith(false);
   });
 
-  it("keeps the tree open while scrolling, but reveals again on a new page visit", () => {
+  it("keeps the finished tree open and reveals again only on a new page visit", () => {
     const view = render(<MemoryRouter><Distribution /></MemoryRouter>);
     visible(true);
     act(() => timelines[0].complete());
-    expect(
-      screen.getByRole("button", { name: "Replay introduction" }),
-    ).toBeTruthy();
-    expect(motion.timeline).toHaveBeenLastCalledWith(
-      expect.objectContaining({ repeat: -1, paused: true }),
-    );
-    expect(
-      document.querySelector(".pipeline-map")?.getAttribute("data-phase"),
-    ).toBe("looping");
-    expect(timelines[1].paused).toHaveBeenLastCalledWith(false);
+    expect(motion.timeline).toHaveBeenLastCalledWith(expect.objectContaining({ repeat: -1, paused: true }));
+    expect(document.querySelector(".pipeline-map")?.getAttribute("data-phase")).toBe("looping");
     visible(false);
     expect(timelines[1].paused).toHaveBeenLastCalledWith(true);
     visible(true);
     expect(timelines[1].paused).toHaveBeenLastCalledWith(false);
     expect(motion.timeline).toHaveBeenCalledTimes(2);
+    expect(screen.queryByRole("button", { name: "Replay introduction" })).toBeNull();
     view.unmount();
     render(<MemoryRouter><Distribution /></MemoryRouter>);
     expect(motion.timeline).toHaveBeenCalledTimes(3);
-    expect(motion.timeline).toHaveBeenLastCalledWith(
-      expect.objectContaining({ onComplete: expect.any(Function) }),
-    );
-    expect(
-      screen.getByRole("button", { name: "Show full diagram" }),
-    ).toBeTruthy();
-    visible(true);
-    act(() => timelines[2].complete());
-    fireEvent.click(
-      screen.getByRole("button", { name: "Replay introduction" }),
-    );
-    expect(motion.timeline).toHaveBeenCalledTimes(5);
-    expect(motion.timeline).toHaveBeenLastCalledWith(
-      expect.objectContaining({ onComplete: expect.any(Function) }),
-    );
-    expect(
-      screen.getByRole("button", { name: "Pause distribution animation" }),
-    ).toBeTruthy();
+    expect(motion.timeline).toHaveBeenLastCalledWith(expect.objectContaining({ onComplete: expect.any(Function) }));
   });
 
   it("does not skip the reveal because an earlier visit stored a seen flag", () => {
     sessionStorage.setItem("wildvision-distribution-intro-v5", "seen");
     render(<MemoryRouter><Distribution /></MemoryRouter>);
     expect(
-      screen.getByRole("button", { name: "Show full diagram" }),
-    ).toBeTruthy();
+      screen.queryByRole("button", { name: "Show full diagram" }),
+    ).toBeNull();
     expect(
       document.querySelector(".pipeline-map")?.getAttribute("data-phase"),
     ).toBe("library");
@@ -285,19 +252,14 @@ describe("Distribution reveal and continuous pipeline", () => {
     });
   });
 
-  it("lets visitors skip straight to the complete diagram without losing keyboard focus", () => {
+  it("shows three stage labels without skip, replay or playback controls", () => {
     render(<MemoryRouter><Distribution /></MemoryRouter>);
-    fireEvent.click(screen.getByRole("button", { name: "Show full diagram" }));
-    const pause = screen.getByRole("button", {
-      name: "Pause distribution animation",
-    });
-    expect(document.activeElement).toBe(pause);
-    expect(
-      screen.queryByRole("button", { name: "Show full diagram" }),
-    ).toBeNull();
-    expect(
-      document.querySelector(".pipeline-map")?.getAttribute("data-phase"),
-    ).toBe("looping");
+    for (const step of ["Step 1", "Step 2", "Step 3"]) expect(screen.getByText(step)).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Show full diagram" })).toBeNull();
+    visible(true);
+    act(() => timelines[0].complete());
+    expect(screen.queryByRole("button", { name: "Replay introduction" })).toBeNull();
+    expect(screen.queryByRole("button", { name: /distribution animation/ })).toBeNull();
   });
 
   it("fades the diagram in once on entering view, independently of the motion pause", () => {
@@ -318,29 +280,20 @@ describe("Distribution reveal and continuous pipeline", () => {
     expect(motion.to).toHaveBeenCalledTimes(1);
   });
 
-  it("preserves a paused loop through scrolling, a hidden tab and resizing", () => {
+  it("preserves loop progress while hidden and resumes after resizing", () => {
     render(<MemoryRouter><Distribution /></MemoryRouter>);
     visible(true);
-    fireEvent.click(
-      screen.getByRole("button", { name: "Pause distribution animation" }),
-    );
-    fireEvent.click(screen.getByRole("button", { name: "Show full diagram" }));
-    expect(timelines[1].paused).toHaveBeenLastCalledWith(true);
+    act(() => timelines[0].complete());
     timelines[1].time.mockReturnValue(2.4);
-    fireEvent.scroll(window);
     hidden = true;
     fireEvent(document, new Event("visibilitychange"));
-    hidden = false;
+    expect(timelines[1].paused).toHaveBeenLastCalledWith(true);
     width = 600;
-    act(() => {
-      onResize();
-      vi.advanceTimersByTime(200);
-    });
+    act(() => { onResize(); vi.advanceTimersByTime(200); });
     expect(timelines[2].time).toHaveBeenCalledWith(2.4, true);
     expect(timelines[2].paused).toHaveBeenLastCalledWith(true);
-    fireEvent.click(
-      screen.getByRole("button", { name: "Play distribution animation" }),
-    );
+    hidden = false;
+    fireEvent(document, new Event("visibilitychange"));
     expect(timelines[2].paused).toHaveBeenLastCalledWith(false);
   });
 

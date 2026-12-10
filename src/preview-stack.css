@@ -93,9 +93,13 @@
   padding: 5px;
 }
 .distribution-hero .video-label {
-  font-size: 12px;
-  margin-bottom: 8px;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 10px;
 }
+.distribution-hero .video-label > span:last-child { color: var(--ink); }
 .distribution-hero .original-preview {
   min-height: 0;
   box-shadow:

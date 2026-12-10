@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from "lucide-react";
-import { PlatformBadge, PlatformLogo } from "./components";
+import { PlatformBadge } from "./components";
 import type { VideoExample } from "./videoData";
 import { youtubeUrl, facebookUrl } from "./videoData";
 
@@ -43,7 +43,7 @@ export function LoopClip({
   label,
   ratio,
   active = true,
-  showControls = true,
+  showControls = false,
   pausedByGroup = false,
   playRequested = false,
 }: {
@@ -203,7 +203,7 @@ export function YouTubePreview({
       ) : (
         <img src={`https://i.ytimg.com/vi/${example.youtubeId}/hqdefault.jpg`} alt={`${example.creator}: ${example.title}`} loading="lazy" />
       )}
-      <span className="youtube-preview-link" aria-hidden="true"><PlatformLogo name="YouTube" small /><ArrowUpRight size={14} /></span>
+      <span className="youtube-preview-link" aria-hidden="true"><ArrowUpRight size={18} /></span>
     </a>
   );
 }

@@ -27,6 +27,7 @@ beforeEach(() => {
       disconnect() {}
     },
   );
+  vi.stubGlobal("ResizeObserver", class { observe() {} disconnect() {} });
   vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue();
   vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(() => {});
 });
@@ -56,7 +57,7 @@ it("provides ten accessible creator links and the requested Trevor destination",
       .getAttribute("href"),
   ).toBe("/our-work/guga-foods");
 });
-it("pauses the endless row while a card is hovered or the pause button is pressed", () => {
+it("holds the row for card hover and offers previous and next navigation", () => {
   show();
   const section = document.querySelector(".creator-showcase")!;
   expect(section.getAttribute("data-moving")).toBe("true");
@@ -65,8 +66,7 @@ it("pauses the endless row while a card is hovered or the pause button is presse
   expect(section.getAttribute("data-moving")).toBe("false");
   fireEvent.pointerLeave(c);
   expect(section.getAttribute("data-moving")).toBe("true");
-  fireEvent.click(
-    screen.getByRole("button", { name: "Pause creator carousel" }),
-  );
-  expect(section.getAttribute("data-moving")).toBe("false");
+  expect(screen.queryByRole("button", { name: "Pause creator carousel" })).toBeNull();
+  expect(screen.getByRole("button", { name: "Previous creators" })).toBeTruthy();
+  expect(screen.getByRole("button", { name: "Next creators" })).toBeTruthy();
 });

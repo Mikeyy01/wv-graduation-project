@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, ArrowUpRight, Tv, Pause, Play } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Tv } from "lucide-react";
 import { Link } from "react-router-dom";
 import { PlatformLogo } from "./components";
 import { useVideoPlayback } from "./LoopVideo";
 import "./creator-showcase.css";
 import { BrandWaves } from "./BrandWaves";
+import { useCreatorCarousel } from "./useCreatorCarousel";
 const creators = [
   {
     id: "guga-foods",
@@ -91,6 +92,7 @@ function CreatorCard({
   deactivate,
   copy,
   canPlay,
+  reveal,
 }: {
   creator: (typeof creators)[number];
   active: boolean;
@@ -98,6 +100,7 @@ function CreatorCard({
   deactivate: () => void;
   copy: boolean;
   canPlay: boolean;
+  reveal: () => void;
 }) {
   const video = useRef<HTMLVideoElement>(null);
   const [loaded, setLoaded] = useState(false),
@@ -125,7 +128,7 @@ function CreatorCard({
       tabIndex={copy ? -1 : 0}
       onPointerEnter={activate}
       onPointerLeave={deactivate}
-      onFocus={activate}
+      onFocus={() => { activate(); reveal(); }}
       onBlur={deactivate}
     >
       <span className="showcase-mask">
@@ -180,10 +183,12 @@ function CreatorCard({
 }
 export function CreatorShowcase() {
   const section = useRef<HTMLElement>(null);
+  const track = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false),
-    [active, setActive] = useState<string | null>(null),
-    [paused, setPaused] = useState(false);
+    [active, setActive] = useState<string | null>(null);
   const { visible, reducedMotion } = useVideoPlayback();
+  const moving = inView && visible && !reducedMotion && !active;
+  const { navigate, reveal } = useCreatorCarousel(track, moving, reducedMotion);
   useEffect(() => {
     const o = new IntersectionObserver(([e]) => {
       setInView(e.isIntersecting);
@@ -197,32 +202,27 @@ export function CreatorShowcase() {
       ref={section}
       className="creator-showcase section-space brand-surface"
       aria-labelledby="creator-showcase-title"
-      data-moving={inView && visible && !paused && !reducedMotion && !active}
+      data-moving={moving}
     >
       <BrandWaves variant="vertical" className="brand-waves--edge" />
       <div className="wrap showcase-heading">
         <h2 id="creator-showcase-title">
           Creators that <span>trust us</span>
         </h2>
-        <button
-          className="showcase-pause"
-          onClick={() => setPaused(!paused)}
-          aria-label={
-            paused ? "Play creator carousel" : "Pause creator carousel"
-          }
-        >
-          {paused ? <Play size={18} /> : <Pause size={18} />}
-        </button>
+        <div className="showcase-navigation" aria-label="Creator navigation">
+          <button type="button" onClick={() => navigate.current(-1)} aria-label="Previous creators" aria-controls="creator-showcase-track"><ArrowLeft size={22} /></button>
+          <button type="button" onClick={() => navigate.current(1)} aria-label="Next creators" aria-controls="creator-showcase-track"><ArrowRight size={22} /></button>
+        </div>
       </div>
       <div className="showcase-window">
-        <div className="showcase-track">
+        <div className="showcase-track" ref={track} id="creator-showcase-track">
           {[0, 1].map((copy) => (
             <div
               className="showcase-group"
               key={copy}
               aria-hidden={copy === 1 ? true : undefined}
             >
-              {creators.map((c) => (
+              {creators.map((c, index) => (
                 <CreatorCard
                   key={c.id}
                   creator={c}
@@ -231,6 +231,7 @@ export function CreatorShowcase() {
                   activate={() => setActive(`${copy}-${c.id}`)}
                   deactivate={() => setActive(null)}
                   canPlay={inView && visible && !reducedMotion}
+                  reveal={() => reveal.current(index)}
                 />
               ))}
             </div>
