@@ -1,31 +1,37 @@
 import { useEffect, useId, useRef, useState } from "react";
 import type { CreatorCase } from "./data";
+import { WOLF_STROKES } from "./WolfMark";
 
 export type CaseSeries = {
   labels: string[];
+  days: number[];
   views: number[];
   audience: number[];
   partnershipStartIndex: number;
 };
 // Every point is an illustrative fixture, not collected creator analytics.
+// The before period shows the existing audience. New-edit views start at zero
+// because these are views on the partnership's edits, not all previous posts.
+const timeline = {
+  partnershipStartIndex: 2,
+  days: [-30, -15, 0, 18, 36, 54, 72, 90],
+  labels: ["30 days before", "15 days before", "Day 0", "Day 18", "Day 36", "Day 54", "Day 72", "Day 90"],
+};
 export const caseSeries: Record<string, CaseSeries> = {
   "guga-foods": {
-    partnershipStartIndex: 0,
-    labels: ["Day 0", "Day 18", "Day 36", "Day 54", "Day 72", "Day 90"],
-    views: [0, 85000, 230000, 510000, 840000, 1200000],
-    audience: [42000, 43500, 47000, 51000, 56000, 60000],
+    ...timeline,
+    views: [0, 0, 0, 85000, 230000, 510000, 840000, 1200000],
+    audience: [41700, 41850, 42000, 43500, 47000, 51000, 56000, 60000],
   },
   xiaomanyc: {
-    partnershipStartIndex: 0,
-    labels: ["Week 0", "Week 2", "Week 4", "Week 6", "Week 9", "Week 12"],
-    views: [0, 60000, 185000, 390000, 610000, 860000],
-    audience: [30000, 30900, 33000, 35500, 38500, 42000],
+    ...timeline,
+    views: [0, 0, 0, 60000, 185000, 390000, 610000, 860000],
+    audience: [29800, 29900, 30000, 30900, 33000, 35500, 38500, 42000],
   },
   "hercules-candy": {
-    partnershipStartIndex: 0,
-    labels: ["Week 0", "Week 1", "Week 2", "Week 4", "Week 6", "Week 8"],
-    views: [0, 45000, 135000, 270000, 450000, 640000],
-    audience: [14000, 14500, 15500, 17300, 19600, 22000],
+    ...timeline,
+    views: [0, 0, 0, 45000, 135000, 270000, 450000, 640000],
+    audience: [13800, 13900, 14000, 14500, 15500, 17300, 19600, 22000],
   },
 };
 const short = (n: number) =>
@@ -60,9 +66,9 @@ function OutcomeChart({
     (kind === "views" ? 200000 : 10000);
   const left = 49,
     right = 18,
-    top = 42,
-    bottom = 244;
-  const times = series.labels.map((label) => Number(label.split(" ").at(-1)));
+    top = 92,
+    bottom = 270;
+  const times = series.days;
   const x = (i: number) =>
     left +
     ((times[i] - times[0]) / (times.at(-1)! - times[0])) *
@@ -71,13 +77,17 @@ function OutcomeChart({
   const title = kind === "views" ? "Views over time" : "Audience over time";
   const units =
     kind === "views"
-      ? "cumulative video views"
+      ? "cumulative views on new edits"
       : platform === "Snapchat"
         ? "subscribers"
         : "followers";
-  const line = values
-    .map((v, i) => `${i ? "L" : "M"} ${x(i)} ${y(v)}`)
+  const start = series.partnershipStartIndex;
+  const last = values.length - 1;
+  const path = (from: number, to: number) => values
+    .slice(from, to + 1)
+    .map((v, i) => `${i ? "L" : "M"} ${x(from + i)} ${y(v)}`)
     .join(" ");
+  const line = path(start, last);
   const startX = x(series.partnershipStartIndex);
   function inspect(clientX: number, element: SVGSVGElement) {
     const bounds = element.getBoundingClientRect();
@@ -97,7 +107,7 @@ function OutcomeChart({
         <span>{series.labels[point]}</span>
       </div>
       <svg
-        viewBox={`0 0 ${width} 290`}
+        viewBox={`0 0 ${width} 316`}
         width="100%"
         role="slider"
         tabIndex={0}
@@ -115,7 +125,7 @@ function OutcomeChart({
         aria-labelledby={`${id}-title ${id}-desc`}
       >
         <desc id={`${id}-desc`}>
-          WildVision started at {series.labels[series.partnershipStartIndex]}.{" "}
+          Thirty days before the partnership and the first ninety days with WildVision. The highlighted period starts at Day 0.{" "}
           {values
             .map(
               (v, i) =>
@@ -124,6 +134,12 @@ function OutcomeChart({
             .join("; ")}
           . Illustrative prototype data.
         </desc>
+        <rect className="chart-partnership-window" x={startX} y={top} width={x(last) - startX} height={bottom - top} />
+        <g className="chart-period-labels" aria-hidden="true">
+          <text x={(left + startX) / 2} y={31} textAnchor="middle">Before</text>
+          <rect x={startX} y={10} width={x(last) - startX} height={34} rx={8} />
+          <text className="chart-period-label" x={(startX + x(last)) / 2} y={32} textAnchor="middle">First 90 days</text>
+        </g>
         {[0, 1, 2, 3].map((i) => {
           const value = (max * i) / 3;
           return (
@@ -142,33 +158,39 @@ function OutcomeChart({
           );
         })}
         <path
-          d={`${line} L ${x(values.length - 1)} ${bottom} L ${left} ${bottom} Z`}
+          d={`${line} L ${x(last)} ${bottom} L ${startX} ${bottom} Z`}
           className="chart-fill"
         />
+        <path d={path(0, start)} className="chart-before-line" />
         <path d={line} className="chart-line" />
-        <g className="chart-partnership-start">
-          <line x1={startX} x2={startX} y1={30} y2={bottom} />
-          <circle cx={startX} cy={30} r={4} />
-          <text x={startX + 9} y={24}>WildVision started</text>
-        </g>
         <line x1={x(point)} x2={x(point)} y1={top} y2={bottom} className="chart-hover-guide" />
+        <g className="chart-partnership-start">
+          <line x1={startX} x2={startX} y1={85} y2={bottom} />
+          <path className="chart-start-pin" d={`M ${startX - 5} 82 L ${startX} 91 L ${startX + 5} 82 Z`} />
+          <circle className="chart-logo-disc" cx={startX} cy={68} r={18} />
+          <g transform={`translate(${startX - 12}, 56) scale(.129) translate(-34, -34)`} className="chart-start-logo" aria-hidden="true">
+            {WOLF_STROKES.map(d => <path key={d} d={d} />)}
+          </g>
+          <text x={startX + 26} y={73}>WildVision started</text>
+          <circle className="chart-start-ring" cx={startX} cy={y(values[start])} r={8} />
+        </g>
         {values.map((v, i) => (
           <g key={i}>
             <circle
               cx={x(i)}
               cy={y(v)}
               r={point === i ? 6 : 4}
-              className="chart-point"
+              className={`chart-point${i < start ? " chart-point--before" : ""}`}
             />
-            {(width > 420 || [0, 3, 5].includes(i)) && (
+            {([0, start, last].includes(i) || (width > 420 && i === 5)) && (
               <text
                 x={x(i)}
                 y={bottom + 29}
                 textAnchor={
-                  i === 0 ? "start" : i === values.length - 1 ? "end" : "middle"
+                  i === 0 ? (width <= 420 ? "end" : "start") : i === values.length - 1 ? "end" : "middle"
                 }
               >
-                {series.labels[i]}
+                {i === 0 ? "−30d" : series.labels[i]}
               </text>
             )}
           </g>
@@ -198,12 +220,12 @@ export function CaseCharts({ creator }: { creator: CreatorCase }) {
         <div className="chart-table-wrap">
           <table>
             <caption>
-              {creator.destination} · {creator.period}
+              {creator.destination} · 30 days before and 90 days after starting
             </caption>
             <thead>
               <tr>
                 <th scope="col">Period</th>
-                <th scope="col">Cumulative views</th>
+                <th scope="col">Views on new edits</th>
                 <th scope="col">
                   {creator.destination === "Snapchat"
                     ? "Subscribers"
