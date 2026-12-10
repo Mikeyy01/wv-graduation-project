@@ -246,7 +246,7 @@ export function Footer() {
 }
 export function CTA() {
   return (
-    <section className="cta brand-surface">
+    <section className="cta brand-surface" data-section-label="Get in touch">
       <BrandWaves variant="vertical" tone="orange" />
       <div className="wrap cta-inner">
         <h2>

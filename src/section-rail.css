@@ -1,0 +1,81 @@
+/* IT team's floating section rail, with a fixed set of destinations. */
+.section-rail {
+  position: fixed;
+  z-index: 25;
+  right: 8px;
+  top: 50%;
+  translate: 0 -50%;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 4px;
+  border-radius: 20px;
+  color: var(--white);
+  background: color-mix(in srgb, var(--ink) 88%, transparent);
+  backdrop-filter: blur(10px);
+  transition: background-color .25s, color .25s;
+}
+.section-rail[data-tone="ink"] {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--cream) 92%, transparent);
+}
+.section-rail button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+.section-rail .section-rail-top { background: var(--orange); color: var(--ink); }
+.section-rail-list { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.section-rail-dot { width: 8px; height: 8px; border-radius: 5px; background: currentColor; opacity: .5; transition: height .25s, background-color .25s, opacity .25s; }
+.section-rail [aria-current="location"] .section-rail-dot { height: 20px; background: var(--orange); opacity: 1; }
+.section-rail-label {
+  position: absolute;
+  right: calc(100% + 14px);
+  top: 50%;
+  padding: 6px 12px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--white);
+  background: var(--ink);
+  opacity: 0;
+  pointer-events: none;
+  translate: 8px -50%;
+  transition: opacity .2s, translate .3s;
+}
+.section-rail button:is(:hover, :focus-visible) .section-rail-label { opacity: 1; translate: 0 -50%; }
+.section-rail button:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+@media (max-width: 1199px) {
+  .section-rail {
+    top: auto;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    right: 50%;
+    translate: 50% 0;
+    display: flex;
+    max-width: calc(100vw - 24px);
+    padding: 5px;
+    border-radius: 30px;
+    box-shadow: 0 6px 22px #090c1726;
+  }
+  .section-rail button { position: static; width: 36px; height: 36px; flex-shrink: 0; }
+  .section-rail-list { display: flex; gap: 0; }
+  .section-rail-dot { transition: width .25s, background-color .25s, opacity .25s; }
+  .section-rail [aria-current="location"] .section-rail-dot { width: 20px; height: 8px; }
+  .section-rail-label { top: auto; right: 50%; bottom: calc(100% + 14px); translate: 50% 8px; }
+  .section-rail button:is(:hover, :focus-visible) .section-rail-label { translate: 50% 0; }
+}
+@media (max-width: 380px) {
+  .section-rail button { width: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .section-rail, .section-rail * { transition: none; }
+}

@@ -46,6 +46,7 @@ import { SmoothScroll } from "./SmoothScroll";
 import { PageTransition } from "./PageTransition";
 import { BrandWaves } from "./BrandWaves";
 import { CreatorShowcase } from "./CreatorShowcase";
+import { SectionRail } from "./SectionRail";
 
 function Home() {
   return (
@@ -88,7 +89,7 @@ function Home() {
           <VideoHero />
         </div>
       </section>
-      <section className="dark-section brand-surface distribution-section">
+      <section className="dark-section brand-surface distribution-section" data-section-label="Distribution">
         <BrandWaves tone="dark" className="brand-waves--edge" />
         <div className="wrap section-space">
           <div className="section-heading">
@@ -111,7 +112,7 @@ function Home() {
       </section>
       <CreatorShowcase />
 
-      <div className="dark-section brand-surface responsibilities-section">
+      <div className="dark-section brand-surface responsibilities-section" data-section-label="Working together">
         <BrandWaves tone="dark" variant="vertical" className="brand-waves--edge" />
         <section className="wrap section-space">
           <div className="section-heading">
@@ -144,7 +145,7 @@ function Home() {
       </div>
       <div className="brand-surface">
         <BrandWaves className="brand-waves--edge" />
-        <section className="wrap faq-preview faq-preview--standalone">
+        <section className="wrap faq-preview faq-preview--standalone" data-section-label="FAQs">
           <h2>
             Your questions
             <br />
@@ -169,12 +170,12 @@ function HowItWorks() {
         </h1>
 
       </section>
-      <section className="dark-section brand-surface"><BrandWaves tone="dark" />
+      <section className="dark-section brand-surface" data-section-label="Distribution"><BrandWaves tone="dark" />
         <div className="wrap section-space">
           <Distribution />
         </div>
       </section>
-      <section className="wrap section-space">
+      <section className="wrap section-space" data-section-label="Video formats">
         <h2>
           From the full story
           <br />
@@ -183,7 +184,7 @@ function HowItWorks() {
 
         <RealVideoComparison />
       </section>
-      <section className="tinted-section brand-surface"><BrandWaves variant="vertical" />
+      <section className="tinted-section brand-surface" data-section-label="Working together"><BrandWaves variant="vertical" />
         <div className="wrap section-space">
           <div className="section-heading">
             <h2>
@@ -224,7 +225,7 @@ function HowItWorks() {
           <Responsibilities />
         </div>
       </section>
-      <section className="wrap faq-preview faq-preview--standalone">
+      <section className="wrap faq-preview faq-preview--standalone" data-section-label="FAQs">
         <h2>
           What to know
           <br />
@@ -250,7 +251,7 @@ function Work() {
           See the original content, our edits and the results.
         </p>
       </section>
-      <section className="wrap work-section">
+      <section className="wrap work-section" data-section-label="Creator case studies">
         <CreatorGrid />
         <div className="work-explainer">
 
@@ -375,7 +376,7 @@ function Platforms() {
           Explore each platform to see what suits your content.
         </p>
       </section>
-      <section className="wrap platform-directory">
+      <section className="wrap platform-directory" data-section-label="Platforms">
         <div className="filter-group" aria-label="Filter platforms">
           {["All", "Social & video", "Streaming & TV"].map((f) => (
             <button
@@ -429,7 +430,7 @@ function FAQs() {
         </h1>
         
       </section>
-      <section className="wrap faq-page">
+      <section className="wrap faq-page" data-section-label="Questions and answers">
         {[...new Set(faqs.map((f) => f.group))].map((group) => (
           <div className="faq-group" key={group}>
             <h2>{group}</h2>
@@ -885,6 +886,7 @@ export default function App() {
             Skip to content
           </a>
           <Header />
+          <SectionRail pathname={location.pathname} />
           <SmoothScroll pathname={location.pathname}>
             <VideoPlaybackProvider>
               <main id="main" tabIndex={-1} className="brand-surface">

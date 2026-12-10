@@ -202,6 +202,7 @@ export function CreatorShowcase() {
       ref={section}
       className="creator-showcase section-space brand-surface"
       aria-labelledby="creator-showcase-title"
+      data-section-label="Creators"
       data-moving={moving}
     >
       <BrandWaves variant="vertical" className="brand-waves--edge" />
