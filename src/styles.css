@@ -518,7 +518,7 @@ main {
   display: flex;
   align-items: center;
   gap: 5px;
-  padding: 6px 8px;
+  padding: 8px;
   border-radius: 10px;
   background: var(--white);
   color: var(--ink);
@@ -3418,6 +3418,16 @@ button.pipeline-platform-icon:focus-visible { outline: 3px solid var(--orange); 
   justify-items: start;
   gap: 8px;
 }
+.hero .hero-reassurance li {
+  gap: 10px;
+  font-size: clamp(16px, 1.25vw, 19px);
+  line-height: 1.45;
+}
+.hero .hero-reassurance li > svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
 
 /* Keep the full distribution overview together on laptop screens. */
 @media (min-width: 1001px) {
@@ -3436,7 +3446,7 @@ button.pipeline-platform-icon:focus-visible { outline: 3px solid var(--orange); 
   }
   .distribution-section .pipeline-map {
     --overview-height: clamp(210px, 32svh, 344px);
-    padding-block: 4px 8px;
+    padding-block: 40px 8px;
   }
   .distribution-section .pipeline-platforms {
     height: var(--overview-height);

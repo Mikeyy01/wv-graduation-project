@@ -2,7 +2,7 @@ import { useId, useRef, useState } from "react";
 import { Check } from "lucide-react";
 import { videoExamples } from "./videoData";
 import { YouTubePreview } from "./LoopVideo";
-import { PlatformBadge } from "./components";
+import { PlatformLogo } from "./components";
 import { FacebookPreviewStack } from "./FacebookPreviewStack";
 import { HorizontalPipeline } from "./HorizontalPipeline";
 import { useHeroReveal } from "./useHeroReveal";
@@ -22,7 +22,7 @@ export function VideoHero() {
       <div className="hero-source-reveal" inert={phase === "pending"}>
         <div className="video-example compact-video">
           <div className="video-label">
-            <PlatformBadge name="YouTube" />
+            <PlatformLogo name="YouTube" small />
             <span>Original video</span>
           </div>
           <YouTubePreview example={v} active={phase !== "pending"} />

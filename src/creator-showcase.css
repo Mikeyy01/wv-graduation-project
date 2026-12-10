@@ -14,18 +14,34 @@
 .creator-showcase h2 span {
   color: #c94000;
 }
-.showcase-pause {
+.showcase-navigation {
   position: absolute;
   right: 0;
-  top: 10px;
-  border: 1px solid var(--border);
+  top: 50%;
+  translate: 0 -50%;
+  display: flex;
+  gap: 10px;
+}
+.showcase-navigation button {
+  border: 1px solid var(--line);
   border-radius: 50%;
-  width: 40px;
-  height: 40px;
+  width: 50px;
+  height: 50px;
   display: grid;
   place-items: center;
-  background: transparent;
+  background: var(--white);
   color: var(--ink);
+  cursor: pointer;
+  transition: background .2s, border-color .2s, transform .2s;
+}
+.showcase-navigation button:hover {
+  background: var(--orange);
+  border-color: var(--orange);
+  transform: translateY(-2px);
+}
+.showcase-navigation button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
 }
 .showcase-window {
   overflow: hidden;
@@ -35,11 +51,7 @@
 .showcase-track {
   display: flex;
   width: max-content;
-  animation: creator-marquee 80s linear infinite;
-  animation-play-state: paused;
-}
-.creator-showcase[data-moving="true"] .showcase-track {
-  animation-play-state: running;
+  will-change: transform;
 }
 .showcase-group {
   display: flex;
@@ -235,9 +247,12 @@
 .showcase-card[data-creator="ishowspeed"] {
   --portrait-position: 50% 20%;
 }
-@keyframes creator-marquee {
-  to {
-    transform: translateX(-50%);
+@media (max-width: 1000px) {
+  .showcase-navigation {
+    position: static;
+    translate: none;
+    justify-content: center;
+    margin-top: 24px;
   }
 }
 @media (max-width: 600px) {
@@ -254,24 +269,11 @@
   .showcase-heading h2 {
     padding-inline: 20px;
   }
-  .showcase-pause {
-    right: -8px;
-    top: -35px;
-  }
   .showcase-window {
     padding-top: 45px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .showcase-track {
-    animation: none;
-  }
-  .showcase-window {
-    overflow-x: auto;
-  }
-  .showcase-group[aria-hidden="true"] {
-    display: none;
-  }
   .creator-showcase * {
     transition: none !important;
   }

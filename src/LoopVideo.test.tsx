@@ -12,10 +12,10 @@ let reduced = false,
   hidden = false;
 let intersection: (entries: Partial<IntersectionObserverEntry>[]) => void;
 const label = "Guga Foods YouTube preview";
-function renderVideo() {
+function renderVideo(showControls = false) {
   render(
     <VideoPlaybackProvider>
-      <LoopClip file="guga-youtube-1" label={label} ratio="16 / 9" />
+      <LoopClip file="guga-youtube-1" label={label} ratio="16 / 9" showControls={showControls} />
     </VideoPlaybackProvider>,
   );
 }
@@ -71,12 +71,13 @@ describe("Local video playback", () => {
     expect(media.play).toHaveBeenCalled();
     expect(media.muted).toBe(true);
     expect(media.loop).toBe(true);
+    expect(screen.queryByRole("button", { name: /Pause|Play/ })).toBeNull();
     const calls = vi.mocked(media.pause).mock.calls.length;
     visible(false);
     expect(vi.mocked(media.pause).mock.calls.length).toBeGreaterThan(calls);
   });
-  it("preserves a user pause when scrolling away and back", () => {
-    renderVideo();
+  it("preserves an explicitly enabled user pause when scrolling away and back", () => {
+    renderVideo(true);
     visible(true);
     fireEvent.click(screen.getByRole("button", { name: `Pause ${label}` }));
     const media = screen.getByLabelText(label) as HTMLVideoElement;
@@ -87,7 +88,7 @@ describe("Local video playback", () => {
   });
   it("keeps reduced-motion playback manual", () => {
     reduced = true;
-    renderVideo();
+    renderVideo(true);
     visible(true);
     const media = screen.getByLabelText(label) as HTMLVideoElement;
     expect(media.play).not.toHaveBeenCalled();
@@ -111,6 +112,7 @@ describe("Local video playback", () => {
           label={label}
           ratio="1 / 1"
           active={active}
+          showControls
         />
       </VideoPlaybackProvider>
     );

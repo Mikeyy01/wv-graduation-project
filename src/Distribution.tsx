@@ -1,6 +1,6 @@
 import { usePlatformPopup } from "./PlatformPopup";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { DollarSign, FileVideo, Pause, Play, RotateCcw } from "lucide-react";
+import { DollarSign, FileVideo } from "lucide-react";
 import gsap from "gsap";
 import { PlatformLogo, asset } from "./components";
 import { platforms } from "./data";
@@ -30,16 +30,9 @@ export function Distribution() {
   const openPlatform = usePlatformPopup();
   const figureRef = useRef<HTMLElement>(null);
   const mapRef = useRef<HTMLDivElement>(null);
-  const controlRef = useRef<HTMLButtonElement>(null);
-  const syncRef = useRef<(() => void) | null>(null);
-  const finishRef = useRef<(() => void) | null>(null);
   const startedRef = useRef(false);
   const enteredRef = useRef(false);
-  const pausedRef = useRef(false);
-  const [paused, setPaused] = useState(false);
-  const [complete, setComplete] = useState(false);
-  const completeRef = useRef(complete);
-  const [run, setRun] = useState(0);
+  const completeRef = useRef(false);
   const [reduced, setReduced] = useState(
     () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
@@ -69,6 +62,7 @@ export function Distribution() {
     const platformGroup = map.querySelector<HTMLElement>(
       ".pipeline-platforms",
     )!;
+    const destinationStep = map.querySelector<HTMLElement>(".pipeline-stage-label--destinations")!;
     const paths = Array.from(
       map.querySelectorAll<SVGPathElement>(".pipeline-path"),
     );
@@ -135,6 +129,7 @@ export function Distribution() {
       gsap.set(platformIcons, { scale: 1 });
       gsap.set(sourceCues, { opacity: 1, x: 0, y: 0, scale: 1, rotation: 0 });
       gsap.set(rows, { autoAlpha: 1, y: 0 });
+      gsap.set(destinationStep, { autoAlpha: 1, y: 0 });
       if (finalSource) setPath(0, finalSource);
       gsap.set(
         [...videos, ...flows, ...glows, ...dollars, ...badges, hubGlow],
@@ -149,7 +144,6 @@ export function Distribution() {
       timeline?.kill();
       timeline = null;
       completeRef.current = true;
-      setComplete(true);
       entrance?.kill();
       enteredRef.current = true;
       gsap.set(figure, { opacity: 1 });
@@ -159,18 +153,16 @@ export function Distribution() {
         rebuild();
       }
     };
-    finishRef.current = finish;
 
     const sync = () => {
       if (reduced) return;
       const playing =
-        visible && !document.hidden && !scrolling && !pausedRef.current;
+        visible && !document.hidden && !scrolling;
       if (!startedRef.current && playing && canStart && timeline) {
         startedRef.current = true;
       }
       timeline?.paused(!(playing && startedRef.current));
     };
-    syncRef.current = sync;
 
     const rebuild = () => {
       if (!active) return;
@@ -269,6 +261,7 @@ export function Distribution() {
         gsap.set(exits, { autoAlpha: 0 });
         gsap.set(paths, { autoAlpha: 0 });
         gsap.set(rows, { autoAlpha: 0, y: 8 });
+        gsap.set(destinationStep, { autoAlpha: 0, y: 8 });
         setPath(0, sourcePath(pairLibrary, pairTeam));
       } else showFinal();
       map.dataset.phase = intro ? phaseAt(elapsed) : "looping";
@@ -517,6 +510,7 @@ export function Distribution() {
         publishAt,
       );
       if (intro) {
+        tl.to(destinationStep, { autoAlpha: 1, y: 0, duration: 0.45, ease: "power2.out" }, publishAt + introTiming.layoutMove);
         tl.to(
           [library, team],
           { x: 0, duration: introTiming.layoutMove, ease: "power3.inOut" },
@@ -679,8 +673,6 @@ export function Distribution() {
       window.removeEventListener("resize", queueMeasure);
       window.removeEventListener("scroll", onScroll);
       document.removeEventListener("visibilitychange", sync);
-      syncRef.current = null;
-      finishRef.current = null;
       gsap.set(figure, { clearProps: "opacity" });
       gsap.set([library, team, platformGroup], {
         clearProps: "transform,opacity,visibility",
@@ -688,26 +680,9 @@ export function Distribution() {
       gsap.set([...exits, ...platformIcons, ...sourceCues, ...rows], {
         clearProps: "transform,opacity,visibility",
       });
+      gsap.set(destinationStep, { clearProps: "transform,opacity,visibility" });
     };
-  }, [reduced, run]);
-
-  const toggleMotion = () => {
-    pausedRef.current = !pausedRef.current;
-    setPaused(pausedRef.current);
-    syncRef.current?.();
-  };
-  const replayIntro = () => {
-    completeRef.current = false;
-    startedRef.current = false;
-    pausedRef.current = false;
-    setComplete(false);
-    setPaused(false);
-    setRun((value) => value + 1);
-  };
-  const showAll = () => {
-    finishRef.current?.();
-    controlRef.current?.focus({ preventScroll: true });
-  };
+  }, [reduced]);
 
   return (
     <figure
@@ -747,6 +722,7 @@ export function Distribution() {
         </svg>
         <div className="pipeline-library">
           <div className="pipeline-library-icon">
+            <span className="pipeline-stage-label">Step 1</span>
             <PlatformLogo name="YouTube" />
             <span
               className="pipeline-source-cue pipeline-camera"
@@ -770,6 +746,7 @@ export function Distribution() {
         </div>
         <div className="pipeline-team">
           <div className="pipeline-hub-icon">
+            <span className="pipeline-stage-label">Step 2</span>
             <span className="pipeline-hub-glow" aria-hidden="true" />
             <img src={asset("wv-mark-256.webp")} alt="" />
             {steps.map((step, index) => (
@@ -792,7 +769,9 @@ export function Distribution() {
             ))}
           </ol>
         </div>
-        <ul className="pipeline-platforms" aria-label="Publishing destinations">
+        <div className="pipeline-destinations">
+          <span className="pipeline-stage-label pipeline-stage-label--destinations">Step 3</span>
+          <ul className="pipeline-platforms" aria-label="Publishing destinations">
           {platforms.map((platform) => (
             <li
               key={platform.slug}
@@ -809,44 +788,15 @@ export function Distribution() {
               </button>
             </li>
           ))}
-        </ul>
+          </ul>
+        </div>
       </div>
       <figcaption className="pipeline-caption">
         <p>One video. Edits shaped for each destination.</p>
-        {reduced ? (
+        {reduced && (
           <span className="pipeline-motion-note">
             Animation off · reduced motion
           </span>
-        ) : (
-          <div className="pipeline-controls">
-            <button
-              ref={controlRef}
-              type="button"
-              className="pipeline-motion"
-              onClick={toggleMotion}
-              aria-label={
-                paused
-                  ? "Play distribution animation"
-                  : "Pause distribution animation"
-              }
-            >
-              {paused ? <Play size={14} /> : <Pause size={14} />}
-              {paused ? "Play" : "Pause"}
-            </button>
-            {complete ? (
-              <button
-                type="button"
-                className="pipeline-skip"
-                onClick={replayIntro}
-              >
-                <RotateCcw size={13} aria-hidden="true" /> Replay introduction
-              </button>
-            ) : (
-              <button type="button" className="pipeline-skip" onClick={showAll}>
-                Show full diagram
-              </button>
-            )}
-          </div>
         )}
       </figcaption>
     </figure>
