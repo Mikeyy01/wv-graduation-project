@@ -3,9 +3,10 @@ import { flushSync } from "react-dom";
 import { useLocation } from "react-router-dom";
 import type { Location } from "react-router-dom";
 import { gsap } from "gsap";
+import { WolfMark } from "./WolfMark";
 import "./page-transition.css";
 
-/** Offset orange slices cover the old page before the destination is revealed. */
+/** A continuous wipe, with the handoff's clipped signal effect confined to the mark. */
 export function PageTransition({
   children,
 }: {
@@ -21,7 +22,7 @@ export function PageTransition({
 
   useLayoutEffect(() => {
     const cover = overlay.current!;
-    const panels = Array.from(curtain.current!.children);
+    const panel = curtain.current!;
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     let timeline: gsap.core.Timeline | null = null;
 
@@ -35,7 +36,8 @@ export function PageTransition({
 
     function clearCover() {
       gsap.set(cover, { visibility: "hidden", pointerEvents: "none" });
-      gsap.set(panels, { x: 0, xPercent: -100 });
+      delete cover.dataset.running;
+      gsap.set(panel, { clipPath: "inset(0 100% 0 0)" });
     }
 
     function advance() {
@@ -50,7 +52,10 @@ export function PageTransition({
       }
 
       gsap.set(cover, { visibility: "visible", pointerEvents: "auto" });
-      gsap.set(panels, { x: 0, xPercent: -100 });
+      gsap.set(panel, { clipPath: "inset(0 100% 0 0)" });
+      // Restart the short mark animation even when navigation was queued.
+      void panel.offsetWidth;
+      cover.dataset.running = "true";
       timeline = gsap.timeline({
         onComplete: () => {
           timeline = null;
@@ -59,22 +64,20 @@ export function PageTransition({
         },
       });
       timeline
-        .to(panels, {
-          xPercent: 0,
-          duration: 0.18,
-          stagger: { each: 0.012, from: "center" },
-          ease: "steps(3)",
+        .to(panel, {
+          clipPath: "inset(0 0% 0 0)",
+          duration: 0.27,
+          ease: "power3.inOut",
         })
         .call(() => showLatest(true))
         .to(
-          panels,
+          panel,
           {
-            xPercent: 100,
-            duration: 0.2,
-            stagger: { each: 0.01, from: "edges" },
-            ease: "steps(4)",
+            clipPath: "inset(0 0% 0 100%)",
+            duration: 0.31,
+            ease: "power3.inOut",
           },
-          "+=0.025",
+          "+=0.065",
         );
     }
 
@@ -106,7 +109,12 @@ export function PageTransition({
       {children(displayed)}
       <div className="page-transition" ref={overlay} aria-hidden="true">
         <div className="page-transition-curtain" ref={curtain}>
-          {Array.from({ length: 8 }, (_, index) => <span key={index} />)}
+          <div className="transition-brand">
+            <WolfMark className="transition-brand-main" draw={false} />
+            <WolfMark className="transition-brand-echo transition-brand-echo--light" draw={false} />
+            <WolfMark className="transition-brand-echo transition-brand-echo--ink" draw={false} />
+            <span className="transition-signal" />
+          </div>
         </div>
       </div>
     </>
