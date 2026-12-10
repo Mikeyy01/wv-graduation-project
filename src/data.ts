@@ -184,7 +184,7 @@ export const creatorCases: CreatorCase[] = [
       "Provided existing episodes and guidance on keeping the exchanges accurate.",
       "Reviewed the first edits and agreed on the publishing approach.",
     ],
-    period: "First 12 weeks of publishing",
+    period: "First 90 days of publishing",
     metrics: [
       {
         value: "18",
@@ -194,7 +194,7 @@ export const creatorCases: CreatorCase[] = [
       {
         value: "860K",
         label: "Views on those Facebook edits",
-        baseline: "Measured during the 12-week period",
+        baseline: "Measured during the 90-day period",
       },
       {
         value: "+12K",
@@ -227,7 +227,7 @@ export const creatorCases: CreatorCase[] = [
       "Shared the existing videos and checked the accuracy of the process descriptions.",
       "Agreed on the first series before ongoing publishing.",
     ],
-    period: "First 8 weeks of publishing",
+    period: "First 90 days of publishing",
     metrics: [
       {
         value: "20",
@@ -237,7 +237,7 @@ export const creatorCases: CreatorCase[] = [
       {
         value: "640K",
         label: "Views on those Facebook edits",
-        baseline: "Measured during the 8-week period",
+        baseline: "Measured during the 90-day period",
       },
       {
         value: "+8K",

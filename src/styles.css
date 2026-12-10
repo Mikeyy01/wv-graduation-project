@@ -487,8 +487,17 @@ main {
   stroke-width: 1.5;
   stroke-dasharray: 4 5;
 }
-.chart-partnership-start circle { fill: #f7f3ed; }
-.outcome-chart .chart-partnership-start text { fill: #f7f3ed; font-size: 12px; font-weight: 700; }
+.chart-partnership-window { fill: #ff681f; opacity: .065; }
+.chart-period-labels rect { fill: #ff681f22; }
+.outcome-chart .chart-period-labels text { font-size: 12px; fill: #a9abb3; }
+.outcome-chart .chart-period-labels .chart-period-label { fill: #ffad83; font-weight: 700; }
+.chart-before-line { fill: none; stroke: #9c9eaa; stroke-width: 2; stroke-dasharray: 4 4; }
+.chart-point--before { fill: #9c9eaa; }
+.chart-start-pin { fill: #ff9b69; }
+.chart-logo-disc { fill: #131a2c; stroke: #ff9b69; stroke-width: 1.5; }
+.chart-start-logo { fill: none; stroke: #fffdfa; stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
+.chart-start-ring { fill: #090c17; stroke: #ff9b69; stroke-width: 2; }
+.outcome-chart .chart-partnership-start text { fill: #f7f3ed; font-size: 11px; font-weight: 700; }
 .chart-start-note { display: block; font-size: 12px; color: #ff9b69; margin-top: 4px; }
 
 .youtube-preview {
