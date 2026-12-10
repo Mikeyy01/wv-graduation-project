@@ -11,18 +11,72 @@
   position: absolute;
   inset: 0;
   display: grid;
-  grid-template-rows: 12% 8% 18% 9% 17% 7% 18% 11%;
-}
-
-.page-transition-curtain > span {
+  place-items: center;
   background: var(--orange);
-  transform: translateX(-100%);
-  will-change: transform;
-  margin-block: -1px;
+  clip-path: inset(0 100% 0 0);
+  will-change: clip-path;
 }
 
-.page-transition-curtain > span:nth-child(3n) {
-  background: #f65c18;
+.transition-brand {
+  position: relative;
+  width: clamp(72px, 8vw, 108px);
+  aspect-ratio: 1;
+  color: var(--ink);
+}
+.transition-brand .wolf-mark {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.transition-brand-echo { opacity: 0; }
+.transition-brand-echo--light { color: var(--white); }
+.transition-signal {
+  position: absolute;
+  inset: 10% -12%;
+  opacity: 0;
+  background: repeating-linear-gradient(transparent 0 3px, #090c1724 3px 4px);
+  clip-path: inset(30% 0 48%);
+}
+
+/* Adapted from the IT handoff's fl-hit / cutGlitch: clipped horizontal
+   offsets and a short decaying signal burst, localized to the wolf. */
+.page-transition[data-running="true"] .transition-brand-main {
+  animation: transition-mark-settle 340ms steps(1) 150ms both;
+}
+.page-transition[data-running="true"] .transition-brand-echo--light {
+  animation: transition-mark-light 340ms steps(1) 150ms both;
+}
+.page-transition[data-running="true"] .transition-brand-echo--ink {
+  animation: transition-mark-ink 340ms steps(1) 150ms both;
+}
+.page-transition[data-running="true"] .transition-signal {
+  animation: transition-mark-signal 300ms steps(1) 180ms both;
+}
+
+@keyframes transition-mark-settle {
+  0%, 100% { transform: none; }
+  12% { transform: translateX(3px); }
+  32% { transform: translateX(-2px); }
+  52% { transform: translateX(1px); }
+  72% { transform: none; }
+}
+@keyframes transition-mark-light {
+  0%, 76%, 100% { opacity: 0; }
+  12% { opacity: .8; transform: translateX(-6px); clip-path: inset(18% 0 56%); }
+  32% { opacity: .65; transform: translateX(4px); clip-path: inset(52% 0 30%); }
+  52% { opacity: .35; transform: translateX(-2px); clip-path: inset(30% 0 62%); }
+}
+@keyframes transition-mark-ink {
+  0%, 76%, 100% { opacity: 0; }
+  12% { opacity: .75; transform: translateX(6px); clip-path: inset(56% 0 18%); }
+  32% { opacity: .55; transform: translateX(-4px); clip-path: inset(24% 0 58%); }
+  52% { opacity: .3; transform: translateX(2px); clip-path: inset(66% 0 16%); }
+}
+@keyframes transition-mark-signal {
+  0%, 75%, 100% { opacity: 0; }
+  15% { opacity: .55; transform: translateX(5px); }
+  40% { opacity: .25; transform: translateX(-3px); clip-path: inset(58% 0 28%); }
 }
 
 @media (prefers-reduced-motion: reduce) {
