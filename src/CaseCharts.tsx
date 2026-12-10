@@ -10,8 +10,8 @@ export type CaseSeries = {
   partnershipStartIndex: number;
 };
 // Every point is an illustrative fixture, not collected creator analytics.
-// The before period shows the existing audience. New-edit views start at zero
-// because these are views on the partnership's edits, not all previous posts.
+// Views accumulate across the full timeline, including the small before-period
+// baseline. Case-study totals report the increase from Day 0 to Day 90.
 const timeline = {
   partnershipStartIndex: 2,
   days: [-30, -15, 0, 18, 36, 54, 72, 90],
@@ -20,17 +20,17 @@ const timeline = {
 export const caseSeries: Record<string, CaseSeries> = {
   "guga-foods": {
     ...timeline,
-    views: [0, 0, 0, 85000, 230000, 510000, 840000, 1200000],
-    audience: [41700, 41850, 42000, 43500, 47000, 51000, 56000, 60000],
+    views: [500, 3500, 10000, 95000, 240000, 520000, 850000, 1210000],
+    audience: [41700, 41850, 42000, 48000, 68000, 101000, 143000, 180000],
   },
   xiaomanyc: {
     ...timeline,
-    views: [0, 0, 0, 60000, 185000, 390000, 610000, 860000],
+    views: [800, 3200, 7500, 67500, 192500, 397500, 617500, 867500],
     audience: [29800, 29900, 30000, 30900, 33000, 35500, 38500, 42000],
   },
   "hercules-candy": {
     ...timeline,
-    views: [0, 0, 0, 45000, 135000, 270000, 450000, 640000],
+    views: [500, 1500, 5000, 50000, 140000, 275000, 455000, 645000],
     audience: [13800, 13900, 14000, 14500, 15500, 17300, 19600, 22000],
   },
 };
@@ -77,7 +77,7 @@ function OutcomeChart({
   const title = kind === "views" ? "Views over time" : "Audience over time";
   const units =
     kind === "views"
-      ? "cumulative views on new edits"
+      ? "cumulative video views"
       : platform === "Snapchat"
         ? "subscribers"
         : "followers";
@@ -225,7 +225,7 @@ export function CaseCharts({ creator }: { creator: CreatorCase }) {
             <thead>
               <tr>
                 <th scope="col">Period</th>
-                <th scope="col">Views on new edits</th>
+                <th scope="col">Cumulative video views</th>
                 <th scope="col">
                   {creator.destination === "Snapchat"
                     ? "Subscribers"

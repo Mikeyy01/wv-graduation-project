@@ -150,13 +150,13 @@ export const creatorCases: CreatorCase[] = [
       },
       {
         value: "1.2M",
-        label: "Views on those Facebook edits",
-        baseline: "Measured during the 90-day period",
+        label: "Facebook video views",
+        baseline: "Added during the 90-day period",
       },
       {
-        value: "+18K",
+        value: "+138K",
         label: "Facebook followers",
-        baseline: "From 42K to 60K in the same period",
+        baseline: "From 42K to 180K in the same period",
       },
     ],
     outcome:
@@ -193,8 +193,8 @@ export const creatorCases: CreatorCase[] = [
       },
       {
         value: "860K",
-        label: "Views on those Facebook edits",
-        baseline: "Measured during the 90-day period",
+        label: "Facebook video views",
+        baseline: "Added during the 90-day period",
       },
       {
         value: "+12K",
@@ -236,8 +236,8 @@ export const creatorCases: CreatorCase[] = [
       },
       {
         value: "640K",
-        label: "Views on those Facebook edits",
-        baseline: "Measured during the 90-day period",
+        label: "Facebook video views",
+        baseline: "Added during the 90-day period",
       },
       {
         value: "+8K",
