@@ -202,7 +202,7 @@ export function CreatorShowcase() {
       <BrandWaves variant="vertical" className="brand-waves--edge" />
       <div className="wrap showcase-heading">
         <h2 id="creator-showcase-title">
-          Creators that <span>trust us.</span>
+          Creators that <span>trust us</span>
         </h2>
         <button
           className="showcase-pause"

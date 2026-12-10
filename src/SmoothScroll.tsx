@@ -24,7 +24,7 @@ export function SmoothScroll({
         const smoother = ScrollSmoother.create({
           wrapper: wrapper.current!,
           content: content.current!,
-          smooth: 0.65,
+          smooth: 0.45,
           smoothTouch: false,
           effects: false,
           normalizeScroll: false,

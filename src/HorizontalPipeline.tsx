@@ -2,8 +2,8 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { ArrowUpRight, Captions, Crop, Scissors, Upload } from "lucide-react";
 import { PlatformLogo } from "./components";
 import { WolfMark } from "./WolfMark";
-import { LoopClip, VideoPlayer } from "./LoopVideo";
-import { facebookUrl, youtubeUrl } from "./videoData";
+import { LoopClip, YouTubePreview } from "./LoopVideo";
+import { facebookUrl } from "./videoData";
 import type { VideoExample } from "./videoData";
 import "./horizontal-pipeline.css";
 
@@ -27,7 +27,7 @@ export function HorizontalPipeline({
       const box = el.getBoundingClientRect();
       const source = el
         .querySelector(
-          ".horizontal-source .horizontal-preview, .horizontal-source .original-preview, .horizontal-source .loop-stage",
+          ".horizontal-source .youtube-preview",
         )!
         .getBoundingClientRect();
       const team = el
@@ -99,31 +99,11 @@ export function HorizontalPipeline({
         ))}
       </svg>
       <div className="horizontal-source">
-        {example.slug === "guga-foods" ? (
-          <>
-            <div className="horizontal-platform">
-              <PlatformLogo name="YouTube" small />
-              <strong>Original video</strong>
-            </div>
-            <a
-              className="horizontal-preview"
-              href={youtubeUrl(example)}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={`${example.creator} original on YouTube (new tab)`}
-            >
-              <LoopClip
-                file="guga-youtube-1"
-                label={`${example.creator} original video`}
-                ratio="16 / 9"
-                showControls={false}
-              />
-              <ArrowUpRight className="horizontal-open" size={21} />
-            </a>
-          </>
-        ) : (
-          <VideoPlayer example={example} platform="YouTube" compact />
-        )}
+        <div className="horizontal-platform">
+          <PlatformLogo name="YouTube" small />
+          <strong>Original video</strong>
+        </div>
+        <YouTubePreview example={example} />
       </div>
       <div className="horizontal-team">
         <div className="horizontal-team-mark">

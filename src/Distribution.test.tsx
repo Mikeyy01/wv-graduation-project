@@ -56,6 +56,7 @@ beforeEach(() => {
       paused: vi.fn(),
       kill: vi.fn(),
       time: vi.fn().mockReturnValue(0),
+      timeScale: vi.fn().mockReturnThis(),
       complete: options.onComplete,
     };
     timelines.push(timeline);

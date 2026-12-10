@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
-import { PlatformBadge } from "./components";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from "lucide-react";
+import { PlatformBadge, PlatformLogo } from "./components";
 import type { VideoExample } from "./videoData";
 import { youtubeUrl, facebookUrl } from "./videoData";
 
@@ -170,15 +170,12 @@ export function VideoPlayer({
       )}
       {!compact && (
         <div className="video-actions">
-          <span>
-            {original ? "12-second preview" : "8-second excerpt"} · muted
-          </span>
           <a
             href={original ? youtubeUrl(example) : facebookUrl(example)}
             target="_blank"
             rel="noreferrer"
           >
-            Watch full video ↗<span className="sr-only"> (new tab)</span>
+            Open on {platform} ↗<span className="sr-only"> (new tab)</span>
           </a>
         </div>
       )}
@@ -186,63 +183,28 @@ export function VideoPlayer({
   );
 }
 
-function YouTubePreview({
+export function YouTubePreview({
   example,
-  active,
+  active = true,
 }: {
   example: VideoExample;
-  active: boolean;
+  active?: boolean;
 }) {
-  const { visible, reducedMotion } = useContext(Playback);
-  const box = useRef<HTMLDivElement>(null);
-  const [inView, setInView] = useState(false);
-  const [stopped, setStopped] = useState(false);
-  const [requested, setRequested] = useState(false);
-  const loaded =
-    active && inView && visible && !stopped && (!reducedMotion || requested);
-  const start =
-    example.slug === "guga-foods" ? 7 : example.slug === "xiaomanyc" ? 12 : 150;
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) =>
-        setInView(entry.isIntersecting && entry.intersectionRatio >= 0.2),
-      { threshold: [0, 0.2] },
-    );
-    if (box.current) observer.observe(box.current);
-    return () => observer.disconnect();
-  }, []);
   return (
-    <div
-      ref={box}
-      className="loop-stage original-preview"
-      style={{ aspectRatio: "16 / 9" }}
+    <a
+      className="youtube-preview"
+      href={youtubeUrl(example)}
+      target="_blank"
+      rel="noreferrer"
+      aria-label={`Watch ${example.creator}’s original video on YouTube (new tab)`}
     >
-      {loaded ? (
-        <iframe
-          title={`${example.creator} original video preview`}
-          src={`https://www.youtube-nocookie.com/embed/${example.youtubeId}?autoplay=1&mute=1&playsinline=1&rel=0&loop=1&playlist=${example.youtubeId}&start=${start}&end=${start + 12}`}
-          allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
-          allowFullScreen
-          referrerPolicy="strict-origin-when-cross-origin"
-        />
+      {example.slug === "guga-foods" ? (
+        <LoopClip file="guga-youtube-1" label={`${example.creator} original video preview`} ratio="16 / 9" showControls={false} active={active} />
       ) : (
-        <img
-          src={`https://i.ytimg.com/vi/${example.youtubeId}/hqdefault.jpg`}
-          alt=""
-        />
+        <img src={`https://i.ytimg.com/vi/${example.youtubeId}/hqdefault.jpg`} alt={`${example.creator}: ${example.title}`} loading="lazy" />
       )}
-      <button
-        className="loop-toggle"
-        aria-label={`${loaded ? "Stop" : "Play"} ${example.creator} original preview`}
-        onClick={() => {
-          setStopped(loaded);
-          if (!loaded) setRequested(true);
-        }}
-      >
-        {loaded ? <Pause size={17} /> : <Play size={17} />}
-        <span>{loaded ? "Stop" : "Play"}</span>
-      </button>
-    </div>
+      <span className="youtube-preview-link" aria-hidden="true"><PlatformLogo name="YouTube" small /><ArrowUpRight size={14} /></span>
+    </a>
   );
 }
 

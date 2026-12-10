@@ -181,7 +181,7 @@ it("uses a local original clip linked to YouTube instead of loading an embed", (
   expect(
     screen
       .getByRole("link", {
-        name: "Open the original video on YouTube (new tab)",
+        name: "Watch Guga Foods’s original video on YouTube (new tab)",
       })
       .getAttribute("href"),
   ).toBe(youtubeUrl(videoExamples[0]));
